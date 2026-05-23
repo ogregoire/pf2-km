@@ -246,6 +246,14 @@ a:hover { color: #2a1f12; }
   line-height: 1.1;
 }
 .sheet .stat-of { font-size: 0.55em; opacity: 0.7; font-weight: 400; }
+.sheet .stat-cap {
+  font-size: 0.65em;
+  letter-spacing: 0.05em;
+  color: #6b3a13;
+  opacity: 0.8;
+  margin-top: 0;
+  line-height: 1;
+}
 .sheet .stat-xp .bar { margin-top: 4px; height: 4px; }
 
 /* Compact table styles */

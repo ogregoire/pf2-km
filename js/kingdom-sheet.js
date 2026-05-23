@@ -169,7 +169,8 @@ function renderIdentity(k) {
           <div class="stat-box"><div class="stat-label">PX</div><div class="stat-value">${k.xp}</div></div>
           <div class="stat-box">
             <div class="stat-label">Niveau</div>
-            <div class="stat-value">${k.level}<span class="stat-of"> / ${k.levelMax ?? '—'}</span></div>
+            <div class="stat-value">${k.level}</div>
+            <div class="stat-cap">max ${k.levelMax ?? '—'}</div>
           </div>
           <div class="stat-box stat-stack">
             <div class="stat-sub"><div class="stat-label">Gloire</div><div class="stat-value">${k.status.fame}</div></div>
