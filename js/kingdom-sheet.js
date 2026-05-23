@@ -115,6 +115,7 @@ const workSiteCounts = countWorkSites(hexes);
 const controlDC = computeControlDC(kingdom);
 const sizeMod = sizeCategoryModifier(kingdom.size);
 const unrestPenalty = computeUnrestPenalty(kingdom.status.unrest);
+const consumption = computeConsumption(kingdom, settlements, hexes);
 
 const sheet = document.getElementById('sheet');
 sheet.innerHTML = `
@@ -232,6 +233,26 @@ function sizeCategoryModifier(size) {
   if (size <= 49)  return 2;
   if (size <= 99)  return 3;
   return 4;
+}
+
+// PF2 Kingmaker Consumption = sum(settlement consumption by type) - farmland hexes
+// (ideally only farmlands within a settlement's influence; we approximate with the
+// global count) + manual adjustment (covers army upkeep + event modifiers).
+const SETTLEMENT_CONSUMPTION = { village: 1, town: 2, city: 4, metropolis: 6 };
+function computeConsumption(k, settlementsById, allHexes) {
+  let total = 0;
+  for (const id of (k.settlements || [])) {
+    const s = settlementsById[id];
+    if (!s || !s.type) continue;
+    total += SETTLEMENT_CONSUMPTION[s.type.toLowerCase()] || 0;
+  }
+  let farmlands = 0;
+  for (const h of allHexes) {
+    if (h.improvement?.type === 'farmland') farmlands += 1;
+  }
+  total -= farmlands;
+  total += k.consumptionAdjustment || 0;
+  return Math.max(0, total);
 }
 
 // Resource die face size from the Kingdom Size table (same brackets as Control DC).
@@ -387,7 +408,7 @@ function renderRuin(k) {
         </div>
         <div class="rf-row">
           <span class="rf-label">Consommation</span>
-          <span class="rf-value">${k.consumption ?? 0}</span>
+          <span class="rf-value">${consumption}</span>
         </div>
       </div>
     </section>
