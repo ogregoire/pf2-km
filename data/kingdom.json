@@ -1,0 +1,73 @@
+{
+  "name": "Tuskland",
+  "size": 12,
+  "level": 4,
+  "xp": 850,
+  "xpToNext": 1000,
+  "charter": "Conquest",
+  "heartland": "Forest",
+  "government": "Republic",
+  "founded": "Kuthona 4710 AR",
+  "abilities": {
+    "culture":   { "score": 14, "partial": 0 },
+    "economy":   { "score": 16, "partial": 0 },
+    "loyalty":   { "score": 12, "partial": 0 },
+    "stability": { "score": 14, "partial": 0 }
+  },
+  "skills": {
+    "agriculture": { "proficiency": "trained" },
+    "arts":        { "proficiency": "untrained" },
+    "boating":     { "proficiency": "untrained" },
+    "defense":     { "proficiency": "trained" },
+    "engineering": { "proficiency": "untrained" },
+    "exploration": { "proficiency": "expert" },
+    "folklore":    { "proficiency": "trained" },
+    "industry":    { "proficiency": "untrained" },
+    "intrigue":    { "proficiency": "untrained" },
+    "magic":       { "proficiency": "trained" },
+    "politics":    { "proficiency": "trained" },
+    "scholarship": { "proficiency": "untrained" },
+    "statecraft":  { "proficiency": "untrained" },
+    "trade":       { "proficiency": "trained" },
+    "warfare":     { "proficiency": "trained" },
+    "wilderness":  { "proficiency": "expert" }
+  },
+  "status": {
+    "unrest": 2,
+    "fame": 3,
+    "infamy": 0,
+    "ruin": {
+      "corruption": { "value": 0, "threshold": 10 },
+      "crime":      { "value": 2, "threshold": 10 },
+      "decay":      { "value": 0, "threshold": 10 },
+      "strife":     { "value": 1, "threshold": 10 }
+    }
+  },
+  "treasury": {
+    "rp": 24,
+    "commodities": {
+      "food":     { "stored": 8, "capacity": 12 },
+      "lumber":   { "stored": 4, "capacity": 12 },
+      "stone":    { "stored": 2, "capacity": 12 },
+      "ore":      { "stored": 1, "capacity": 12 },
+      "luxuries": { "stored": 0, "capacity": 12 }
+    }
+  },
+  "leadership": [
+    { "role": "ruler",     "name": "Ana the Bold",  "pc": true,  "invested": true,  "vacancy": false },
+    { "role": "counselor", "name": "Jhod Kavken",   "pc": false, "invested": true,  "vacancy": false },
+    { "role": "general",   "name": null,            "pc": false, "invested": false, "vacancy": true  },
+    { "role": "emissary",  "name": null,            "pc": false, "invested": false, "vacancy": true  },
+    { "role": "magister",  "name": null,            "pc": false, "invested": false, "vacancy": true  },
+    { "role": "marshal",   "name": null,            "pc": false, "invested": false, "vacancy": true  },
+    { "role": "treasurer", "name": null,            "pc": false, "invested": false, "vacancy": true  },
+    { "role": "viceroy",   "name": null,            "pc": false, "invested": false, "vacancy": true  },
+    { "role": "warden",    "name": null,            "pc": false, "invested": false, "vacancy": true  }
+  ],
+  "feats": [
+    { "id": "crush-dissent",  "name": "Crush Dissent",  "level": 1, "type": "kingdom" },
+    { "id": "civic-planning", "name": "Civic Planning", "level": 3, "type": "government" }
+  ],
+  "settlements": ["tuskdale"],
+  "notes": "Year 3 of the reclamation."
+}

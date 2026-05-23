@@ -1,0 +1,36 @@
+{
+  "tuskdale": {
+    "id": "tuskdale",
+    "name": "Tuskdale",
+    "hexId": "F-21",
+    "founded": "Kuthona 4711 AR",
+    "level": 3,
+    "type": "Village",
+    "population": 412,
+    "government": "Council",
+    "alignment": "NG",
+    "blocks": { "occupied": 5, "total": 9 },
+    "wallType": "wooden",
+    "overlandTravel": 1,
+    "influence": 1,
+    "resourceDice": "1d4",
+    "resourceBonus": 0,
+    "itemBonuses": [
+      { "category": "alchemical", "bonus": 1 }
+    ],
+    "itemLevelMax": 2,
+    "skillBonuses": [
+      { "skill": "agriculture", "bonus": 1 }
+    ],
+    "structures": [
+      { "id": "town-hall",      "block": 1, "lot": 2 },
+      { "id": "tavern-popular", "block": 2, "lot": 3 }
+    ],
+    "notableNpcs": [
+      { "name": "Oleg Leveton",    "role": "Quartermaster" },
+      { "name": "Svetlana Leveton","role": "Stockmaster" }
+    ],
+    "description": "First settlement of the kingdom, founded at the site of the old trading post.",
+    "notes": "Built atop the original Stag Lord camp."
+  }
+}

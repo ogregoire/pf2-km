@@ -1,0 +1,18 @@
+[
+  { "id": "A-1", "coord": { "row": 0, "col": 1 }, "terrain": "plains",   "status": "none" },
+  { "id": "B-2", "coord": { "row": 1, "col": 2 }, "terrain": "forest",   "status": "reconnoitered" },
+  { "id": "C-3", "coord": { "row": 2, "col": 3 }, "terrain": "hills",    "status": "mapped" },
+  { "id": "D-4", "coord": { "row": 3, "col": 4 }, "terrain": "plains",   "status": "claimed",
+    "improvement": { "type": "farmland" },
+    "resources": [{ "type": "food", "amount": 1 }] },
+  { "id": "E-5", "coord": { "row": 4, "col": 5 }, "terrain": "hills",    "status": "claimed",
+    "improvement": { "type": "work-site", "subtype": "quarry" },
+    "resources": [{ "type": "stone", "amount": 1 }] },
+  { "id": "F-21","coord": { "row": 5, "col": 9 }, "terrain": "forest",   "status": "claimed",
+    "improvement": { "type": "settlement", "settlementId": "tuskdale" },
+    "resources": [{ "type": "lumber", "amount": 1 }],
+    "name": "Old Sycamore",
+    "notes": "Site of the kobold–mite war" },
+  { "id": "G-7", "coord": { "row": 6, "col": 7 }, "terrain": "forest",   "status": "cleared",
+    "resources": [{ "type": "lumber", "amount": 1 }] }
+]

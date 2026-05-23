@@ -1,0 +1,22 @@
+{
+  "town-hall": {
+    "id": "town-hall",
+    "name": "Town Hall",
+    "level": 2,
+    "lots": 1,
+    "cost": { "rp": 12, "lumber": 1, "stone": 1 },
+    "effects": [
+      { "kind": "skill-bonus", "skill": "politics", "bonus": 1 }
+    ]
+  },
+  "tavern-popular": {
+    "id": "tavern-popular",
+    "name": "Tavern (Popular)",
+    "level": 3,
+    "lots": 1,
+    "cost": { "rp": 16, "lumber": 2 },
+    "effects": [
+      { "kind": "item-bonus", "category": "consumables", "bonus": 1 }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "image": {
+    "src": "assets/map/stolen-lands.jpg",
+    "width": 1200,
+    "height": 800
+  },
+  "grid": {
+    "orientation": "pointy-top",
+    "hexSize": 30,
+    "origin": { "x": 40, "y": 40 },
+    "rows": 12,
+    "cols": 16
+  }
+}
