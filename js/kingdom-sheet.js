@@ -101,6 +101,9 @@ const BASE_CONTROL_DC = [
   35, 36, 38, 39, 40,         // 16-20
 ];
 
+// Per-settlement consumption (added when computing kingdom Consumption).
+const SETTLEMENT_CONSUMPTION = { village: 1, town: 2, city: 4, metropolis: 6 };
+
 const [rawKingdom, settlements, hexes, options] = await Promise.all([
   loadJson('data/kingdom.json'),
   loadJson('data/settlements.json'),
@@ -238,7 +241,8 @@ function sizeCategoryModifier(size) {
 // PF2 Kingmaker Consumption = sum(settlement consumption by type) - farmland hexes
 // (ideally only farmlands within a settlement's influence; we approximate with the
 // global count) + manual adjustment (covers army upkeep + event modifiers).
-const SETTLEMENT_CONSUMPTION = { village: 1, town: 2, city: 4, metropolis: 6 };
+// SETTLEMENT_CONSUMPTION is hoisted to the top of the module (with the other
+// lookup tables) so the top-level computeConsumption(...) call can find it.
 function computeConsumption(k, settlementsById, allHexes) {
   let total = 0;
   for (const id of (k.settlements || [])) {
