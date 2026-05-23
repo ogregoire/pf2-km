@@ -233,6 +233,20 @@ function sizeCategoryModifier(size) {
   return 4;
 }
 
+// Resource die face size from the Kingdom Size table (same brackets as Control DC).
+function resourceDieSize(size) {
+  if (size <= 9)   return 4;
+  if (size <= 24)  return 6;
+  if (size <= 49)  return 8;
+  if (size <= 99)  return 10;
+  return 12;
+}
+// Resource Dice = kingdom level + 4 base dice, at the die size from Size.
+// Bonus dice are tracked separately and shown in their own cell.
+function computeResourceDice(k) {
+  return `${k.level + 4}d${resourceDieSize(k.size)}`;
+}
+
 // PF2 Kingmaker unrest penalties on kingdom checks.
 function computeUnrestPenalty(unrest) {
   if (unrest >= 15) return -4;
@@ -254,6 +268,7 @@ function renderIdentity(k) {
   const xpPct = Math.min(100, Math.round(100 * k.xp / k.xpToNext));
   const capital = k.capital && settlements[k.capital] ? settlements[k.capital].name : (k.capital || '—');
   const rdBonusStr = k.resourceDieBonus ? `${fmtCap(k.resourceDieBonus)}` : '0';
+  const rdStr = computeResourceDice(k);
   return `
     <section class="identity">
       <div class="identity-main">
@@ -291,7 +306,7 @@ function renderIdentity(k) {
         <div class="stat-row dice-row">
           <div class="stat-box dice-box">
             <div class="stat-label">Dés de ressources</div>
-            <div class="stat-value dice">${escapeHtml(k.resourceDice || '—')}</div>
+            <div class="stat-value dice">${rdStr}</div>
           </div>
           <div class="stat-box dice-box">
             <div class="stat-label">Dés bonus</div>
