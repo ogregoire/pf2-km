@@ -50,10 +50,9 @@ const PROF_RANKS = ['untrained', 'trained', 'expert', 'master', 'legendary'];
 
 const WORK_SITE_TYPES = [
   { key: 'farmland',    label: 'Terres agricoles' },
-  { key: 'lumber-camp', label: 'Camps de bûcherons' },
+  { key: 'lumber-camp', label: 'Camp de bûcherons' },
   { key: 'mine',        label: 'Mines' },
   { key: 'quarry',      label: 'Carrières' },
-  { key: 'fishery',     label: 'Pêcheries' },
 ];
 
 const FEAT_TYPE_FR = { kingdom: 'Royaume', government: 'Gouvernement', charter: 'Charte', heartland: 'Cœur du royaume' };
