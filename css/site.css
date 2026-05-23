@@ -494,6 +494,9 @@ a:hover { color: #2a1f12; }
 }
 .sheet .rf-value.malus { color: #8a1c1c; }
 .sheet .t-ruin td.malus { color: #8a1c1c; }
+.sheet .t-ruin td.num { text-align: center; }
+.sheet .t-ruin thead th { text-align: center; }
+.sheet .t-ruin thead th:first-child { text-align: left; }
 .sheet .rf-sep { color: #c8a86c; margin: 0 4px; }
 
 /* Narrow stack for Feats + Caractéristiques on the right of skills */
