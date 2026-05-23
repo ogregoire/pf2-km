@@ -510,10 +510,6 @@ function renderCommodities(k) {
   return `
     <section class="col-equal">
       <h2>Marchandises</h2>
-      <div class="rp-box">
-        <div class="rp-label">Points de ressources</div>
-        <div class="rp-value">${k.treasury.rp}</div>
-      </div>
       <div class="commodity-grid">${cells}</div>
     </section>
   `;

@@ -351,28 +351,6 @@ a:hover { color: #2a1f12; }
 }
 .sheet .dot.on { background: #2d5a3a; border-color: #2d5a3a; }
 
-/* Resource Points centerpiece */
-.sheet .rp-box {
-  background: #2d5a3a;
-  color: #f1e3c5;
-  padding: 8px 12px;
-  text-align: center;
-  border-radius: 3px;
-  margin: 0 0 12px;
-}
-.sheet .rp-label {
-  text-transform: uppercase;
-  font-size: 0.7em;
-  letter-spacing: 0.08em;
-  opacity: 0.85;
-}
-.sheet .rp-value {
-  font-family: 'Cinzel', serif;
-  font-size: 1.8em;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
 /* Worksite count rows */
 .sheet .t-worksites th { width: 70%; }
 
@@ -594,21 +572,17 @@ a:hover { color: #2a1f12; }
 }
 
 /* Single big-number sections (Accords commerciaux, DD test d'événement) */
-.sheet .sheet-row > .metric-section { flex: 0 1 130px; }
-.sheet .metric-section {
-  display: flex;
-  flex-direction: column;
+.sheet .sheet-row > .metric-section {
+  flex: 0 1 130px;
+  align-self: flex-start;
 }
 .sheet .metric-section > .metric-value {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  text-align: center;
   font-family: 'Cinzel', serif;
   font-weight: 700;
   font-size: 1.6em;
   color: #2d5a3a;
-  padding: 8px 0;
+  padding: 6px 0 2px;
   line-height: 1;
 }
 
