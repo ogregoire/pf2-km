@@ -594,6 +594,7 @@ a:hover { color: #2a1f12; }
 }
 
 /* Single big-number sections (Accords commerciaux, DD test d'événement) */
+.sheet .sheet-row > .metric-section { flex: 0 1 130px; }
 .sheet .metric-section {
   display: flex;
   flex-direction: column;
@@ -605,9 +606,9 @@ a:hover { color: #2a1f12; }
   justify-content: center;
   font-family: 'Cinzel', serif;
   font-weight: 700;
-  font-size: 3em;
+  font-size: 1.6em;
   color: #2d5a3a;
-  padding: 12px 0;
+  padding: 8px 0;
   line-height: 1;
 }
 
