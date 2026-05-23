@@ -1,0 +1,31 @@
+{
+  "_comment": "PF2 Kingmaker kingdom-creation options. The renderer uses this to compute starting abilities/skills/feats from the kingdom's chosen charter, heartland, and government. Source: https://2e.aonprd.com/Rules.aspx?ID=1739",
+
+  "charters": {
+    "conquest":    { "abilityBoosts": ["loyalty"],   "abilityFlaws": ["culture"],   "freeBoosts": 1 },
+    "expansion":   { "abilityBoosts": ["culture"],   "abilityFlaws": ["stability"], "freeBoosts": 1 },
+    "exploration": { "abilityBoosts": ["stability"], "abilityFlaws": ["economy"],   "freeBoosts": 1 },
+    "grant":       { "abilityBoosts": ["economy"],   "abilityFlaws": ["loyalty"],   "freeBoosts": 1 },
+    "open":        { "abilityBoosts": [],            "abilityFlaws": [],            "freeBoosts": 1 }
+  },
+
+  "heartlands": {
+    "forest":   { "abilityBoosts": ["culture"] },
+    "swamp":    { "abilityBoosts": ["culture"] },
+    "hill":     { "abilityBoosts": ["loyalty"] },
+    "plain":    { "abilityBoosts": ["loyalty"] },
+    "lake":     { "abilityBoosts": ["economy"] },
+    "river":    { "abilityBoosts": ["economy"] },
+    "mountain": { "abilityBoosts": ["stability"] },
+    "ruins":    { "abilityBoosts": ["stability"] }
+  },
+
+  "governments": {
+    "despotism":   { "abilityBoosts": ["stability", "economy"], "freeBoosts": 1, "skills": ["intrigue", "warfare"],      "bonusFeat": { "id": "crush-dissent",   "name": "Crush Dissent" } },
+    "feudalism":   { "abilityBoosts": ["stability", "culture"], "freeBoosts": 1, "skills": ["defense", "trade"],         "bonusFeat": { "id": "fortified-fiefs", "name": "Fortified Fiefs" } },
+    "oligarchy":   { "abilityBoosts": ["loyalty", "economy"],   "freeBoosts": 1, "skills": ["arts", "industry"],         "bonusFeat": { "id": "insider-trading", "name": "Insider Trading" } },
+    "republic":    { "abilityBoosts": ["stability", "loyalty"], "freeBoosts": 1, "skills": ["engineering", "politics"],  "bonusFeat": { "id": "pull-together",   "name": "Pull Together" } },
+    "thaumocracy": { "abilityBoosts": ["economy", "culture"],   "freeBoosts": 1, "skills": ["folklore", "magic"],        "bonusFeat": { "id": "practical-magic", "name": "Practical Magic" } },
+    "yeomanry":    { "abilityBoosts": ["loyalty", "culture"],   "freeBoosts": 1, "skills": ["agriculture", "wilderness"], "bonusFeat": { "id": "muddle-through",  "name": "Muddle Through" } }
+  }
+}

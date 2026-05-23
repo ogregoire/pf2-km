@@ -101,11 +101,13 @@ const BASE_CONTROL_DC = [
   35, 36, 38, 39, 40,         // 16-20
 ];
 
-const [kingdom, settlements, hexes] = await Promise.all([
+const [rawKingdom, settlements, hexes, options] = await Promise.all([
   loadJson('data/kingdom.json'),
   loadJson('data/settlements.json'),
   loadJson('data/hexes.json'),
+  loadJson('data/kingdom-options.json'),
 ]);
+const kingdom = applyDerivations(rawKingdom, options);
 
 document.title = `${kingdom.name} — Feuille de royaume`;
 
@@ -144,6 +146,58 @@ sheet.innerHTML = `
 
 function fmt(n) { return n >= 0 ? `+${n}` : `${n}`; }
 function fmtCap(n) { return n > 0 ? `+${n}` : `${n}`; }
+
+// Derive the full kingdom state (abilities, skills, feats) from the kingdom's
+// creation choices + options table + recorded advances. Pure function.
+function applyDerivations(k, opts) {
+  const charter    = opts.charters[k.charter]    || {};
+  const heartland  = opts.heartlands[k.heartland] || {};
+  const government = opts.governments[k.government] || {};
+
+  // Abilities: base 10, apply all boosts/flaws as ±2.
+  const abilities = {};
+  for (const a of ABILITIES) {
+    abilities[a] = { score: 10, partial: k.abilityPartials?.[a] || 0 };
+  }
+  const boosts = [
+    ...(charter.abilityBoosts    || []),
+    ...(heartland.abilityBoosts  || []),
+    ...(government.abilityBoosts || []),
+    ...(k.creation?.freeBoosts   || []),
+    ...(k.abilityAdvances || [])
+      .filter((adv) => adv.level <= k.level)
+      .flatMap((adv) => adv.abilities || []),
+  ];
+  for (const a of boosts) {
+    if (abilities[a]) abilities[a].score += 2;
+  }
+  for (const a of (charter.abilityFlaws || [])) {
+    if (abilities[a]) abilities[a].score -= 2;
+  }
+
+  // Skills: start untrained, government grants its starting skills, then apply
+  // skillAdvances (each entry { level, skill, rank }).
+  const skills = {};
+  for (const s of SKILLS) skills[s] = { proficiency: 'untrained' };
+  for (const s of (government.skills || [])) {
+    if (skills[s]) skills[s].proficiency = 'trained';
+  }
+  for (const adv of (k.skillAdvances || [])) {
+    if (adv.level <= k.level && skills[adv.skill]) {
+      skills[adv.skill].proficiency = adv.rank;
+    }
+  }
+
+  // Feats: government bonus feat (charters don't grant feats in PF2 Kingmaker),
+  // plus any player-chosen kingdom feats.
+  const feats = [];
+  if (government.bonusFeat) {
+    feats.push({ ...government.bonusFeat, level: 1, type: 'government' });
+  }
+  feats.push(...(k.feats || []));
+
+  return { ...k, abilities, skills, feats };
+}
 
 function countWorkSites(hexes) {
   const counts = Object.fromEntries(WORK_SITE_TYPES.map((t) => [t.key, 0]));
