@@ -58,6 +58,39 @@ const WORK_SITE_TYPES = [
 
 const FEAT_TYPE_FR = { kingdom: 'Royaume', government: 'Gouvernement', charter: 'Charte', heartland: 'Cœur du royaume' };
 
+const CHARTER_FR = {
+  conquest: 'Conquête',
+  exploration: 'Exploration',
+  expansion: 'Expansion',
+  grant: 'Mandat',
+  open: 'Libre',
+};
+
+const HEARTLAND_FR = {
+  forest: 'Forêt',
+  hills: 'Collines',
+  lake: 'Lac',
+  mountains: 'Montagnes',
+  plains: 'Plaines',
+  swamp: 'Marais',
+  tundra: 'Toundra',
+  aquatic: 'Aquatique',
+};
+
+const GOVERNMENT_FR = {
+  despotism: 'Despotisme',
+  feudalism: 'Féodalisme',
+  oligarchy: 'Oligarchie',
+  republic: 'République',
+  thaumocracy: 'Thaumocratie',
+  yeomanry: 'Métairie',
+};
+
+function tr(map, id) {
+  if (!id) return '—';
+  return map[id] || (id[0].toUpperCase() + id.slice(1));
+}
+
 // PF2 Kingmaker Control DC = Base DC (Kingdom Advancement table) + size-category modifier.
 // AoN: https://2e.aonprd.com/Rules.aspx?ID=1739
 const BASE_CONTROL_DC = [
@@ -166,9 +199,9 @@ function renderIdentity(k) {
         <div class="identity-label">Nom du royaume</div>
         <h1>${escapeHtml(k.name)}</h1>
         <dl class="identity-meta">
-          <dt>Charte</dt><dd>${escapeHtml(k.charter)}</dd>
-          <dt>Cœur du royaume</dt><dd>${escapeHtml(k.heartland)}</dd>
-          <dt>Gouvernement</dt><dd>${escapeHtml(k.government)}</dd>
+          <dt>Charte</dt><dd>${escapeHtml(tr(CHARTER_FR, k.charter))}</dd>
+          <dt>Cœur du royaume</dt><dd>${escapeHtml(tr(HEARTLAND_FR, k.heartland))}</dd>
+          <dt>Gouvernement</dt><dd>${escapeHtml(tr(GOVERNMENT_FR, k.government))}</dd>
           <dt>Capitale</dt><dd>${escapeHtml(capital)}</dd>
         </dl>
       </div>
