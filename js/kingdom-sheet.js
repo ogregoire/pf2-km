@@ -133,8 +133,7 @@ sheet.innerHTML = `
   <div class="sheet-row">
     ${renderCommodities(kingdom)}
     ${renderWorkSites(workSiteCounts)}
-    ${renderAgreementsCount(kingdom)}
-    ${renderEventCheckDC(kingdom)}
+    ${renderOther(kingdom)}
   </div>
   <div class="sheet-row">
     ${renderCommunities(kingdom, settlements)}
@@ -530,22 +529,21 @@ function renderWorkSites(counts) {
   `;
 }
 
-function renderAgreementsCount(k) {
-  const n = (k.tradeAgreements || []).length;
+function renderOther(k) {
+  const items = [
+    { label: 'Accords commerciaux',   value: (k.tradeAgreements || []).length },
+    { label: "DD test d'événement",   value: computeEventCheckDC(k) },
+  ];
+  const cells = items.map((it) => `
+    <div class="ws-cell">
+      <div class="ws-label">${it.label}</div>
+      <div class="ws-value">${it.value}</div>
+    </div>
+  `).join('');
   return `
-    <section class="col-equal metric-section">
-      <h2>Accords commerciaux</h2>
-      <div class="metric-value">${n}</div>
-    </section>
-  `;
-}
-
-function renderEventCheckDC(k) {
-  const dc = computeEventCheckDC(k);
-  return `
-    <section class="col-equal metric-section">
-      <h2>DD test d'événement</h2>
-      <div class="metric-value">${dc}</div>
+    <section class="col-equal">
+      <h2>Autres</h2>
+      <div class="ws-grid">${cells}</div>
     </section>
   `;
 }
