@@ -422,13 +422,10 @@ a:hover { color: #2a1f12; }
   .sheet .identity-stats { min-width: 0; width: 100%; }
 }
 
-/* Control DC (DD de contrôle) */
+/* Control DC (DD de contrôle) — sits inline within the Caractéristiques section,
+   no outer frame; the inner Base / Taille / DD cells carry their own styling. */
 .sheet .control-dc {
-  margin-top: 12px;
-  padding: 8px;
-  background: #f1e3c5;
-  border: 1px solid #c8a86c;
-  border-radius: 3px;
+  margin-top: 14px;
   text-align: center;
 }
 .sheet .cdc-title {
@@ -460,13 +457,11 @@ a:hover { color: #2a1f12; }
 .sheet .cdc-value { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.2em; line-height: 1.1; }
 .sheet .cdc-op { font-family: 'Cinzel', serif; font-weight: 700; color: #6b3a13; }
 
-/* Ruin footer (Agitation + Malus + Consommation) */
+/* Ruin footer (Agitation + Malus + Consommation) — inline label/value pairs,
+   no frame, sits at the bottom of the Ruines section. */
 .sheet .ruin-footer {
-  margin-top: 10px;
-  padding: 8px 12px;
-  background: #f1e3c5;
-  border: 1px solid #c8a86c;
-  border-radius: 3px;
+  margin-top: 14px;
+  padding: 0;
 }
 .sheet .rf-row {
   display: flex;
