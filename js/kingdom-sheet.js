@@ -67,14 +67,14 @@ const CHARTER_FR = {
 };
 
 const HEARTLAND_FR = {
-  hill:     'Colline',
-  plain:    'Plaine',
   forest:   'Forêt',
   swamp:    'Marais',
+  hill:     'Colline',
+  plain:    'Plaine',
   lake:     'Lac',
-  stream:   "Cours d'eau",
+  river:    "Cours d'eau",
   mountain: 'Montagnes',
-  ruin:     'Ruines',
+  ruins:    'Ruines',
 };
 
 const GOVERNMENT_FR = {
