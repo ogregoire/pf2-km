@@ -1,0 +1,22 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, sans-serif;
+  background: #f6efe1;
+  color: #2a1f12;
+  line-height: 1.5;
+}
+a { color: #6b3a13; }
+.error-banner {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #8a1c1c;
+  color: #fff;
+  padding: 8px 16px;
+  text-align: center;
+  z-index: 1000;
+}
+.error-banner.visible { display: block; }
