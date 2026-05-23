@@ -532,6 +532,8 @@ a:hover { color: #2a1f12; }
   font-size: 0.7em;
   letter-spacing: 0.05em;
   color: #6b3a13;
+  line-height: 1.2;
+  min-height: 2.4em;
 }
 .sheet .commodity-value {
   font-family: 'Cinzel', serif;
@@ -561,7 +563,8 @@ a:hover { color: #2a1f12; }
   font-size: 0.7em;
   letter-spacing: 0.05em;
   color: #6b3a13;
-  min-height: 2em;
+  line-height: 1.2;
+  min-height: 2.4em;
 }
 .sheet .ws-value {
   font-family: 'Cinzel', serif;
