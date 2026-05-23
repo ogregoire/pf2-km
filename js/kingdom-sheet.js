@@ -239,7 +239,6 @@ function renderAbilities(k) {
 function renderRuin(k) {
   const rows = RUIN_TRACKS.map((t) => {
     const r = k.status.ruin[t];
-    const pct = Math.min(100, Math.round(100 * r.value / r.threshold));
     const malus = r.penalty ? `−${r.penalty}` : '—';
     return `
       <tr>
@@ -247,7 +246,6 @@ function renderRuin(k) {
         <td class="num">${r.value}</td>
         <td class="num malus">${malus}</td>
         <td class="num">${r.threshold}</td>
-        <td><div class="bar"><span style="width: ${pct}%"></span></div></td>
       </tr>
     `;
   }).join('');
@@ -256,7 +254,7 @@ function renderRuin(k) {
     <section class="col-equal">
       <h2>Ruines</h2>
       <table class="t-ruin">
-        <thead><tr><th>Type</th><th>Valeur</th><th>Malus</th><th>Seuil</th><th></th></tr></thead>
+        <thead><tr><th>Type</th><th>Valeur</th><th>Malus</th><th>Seuil</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
       <div class="ruin-footer">
