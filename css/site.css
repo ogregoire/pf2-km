@@ -1,10 +1,20 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  font-family: system-ui, sans-serif;
-  background: #f6efe1;
+  margin: 0;
+  padding: 0;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 18px;
+  background: #f1e3c5;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(0,0,0,0.04), transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(0,0,0,0.04), transparent 30%);
   color: #2a1f12;
-  line-height: 1.5;
+  line-height: 1.55;
+}
+h1, h2, h3 {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  letter-spacing: 0.04em;
 }
 a { color: #6b3a13; }
 .error-banner {
@@ -88,8 +98,31 @@ a { color: #6b3a13; }
   margin-top: 8px;
 }
 .sheet { max-width: 960px; margin: 0 auto; padding: 24px; }
-.sheet section { margin: 24px 0; padding: 16px; background: #fff8ea; border: 1px solid #d4b58c; border-radius: 6px; }
-.sheet h2 { color: #6b3a13; border-bottom: 1px solid #d4b58c; margin: 0 0 12px; padding-bottom: 4px; }
+.sheet section {
+  margin: 24px 0;
+  padding: 20px 24px;
+  background: #fbf3dc;
+  border: 1px solid #c8a86c;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 #d8b878 inset, 0 0 20px rgba(0,0,0,0.04);
+  position: relative;
+}
+.sheet section::before {
+  content: "";
+  position: absolute;
+  top: 50px;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #c8a86c, transparent);
+}
+.sheet h2 {
+  color: #6b3a13;
+  margin: 0 0 24px;
+  padding-bottom: 0;
+  border: 0;
+  font-size: 1.3em;
+}
 .sheet .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .sheet .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .sheet .card { background: #f6efe1; padding: 12px; border-radius: 4px; text-align: center; }
@@ -134,3 +167,9 @@ a { color: #6b3a13; }
 }
 .site-header nav a:hover { text-decoration: underline; }
 .map-page .site-header { flex-shrink: 0; }
+.site-header .brand { font-family: 'Cinzel', serif; letter-spacing: 0.05em; }
+.site-header nav a  { font-family: 'Cinzel', serif; letter-spacing: 0.05em; font-size: 0.9em; text-transform: uppercase; }
+a { color: #6b3a13; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: #2a1f12; }
+.sheet .card { background: #f1e3c5; border: 1px solid #d8b878; }
+.sheet .card .value { font-family: 'Cinzel', serif; }
