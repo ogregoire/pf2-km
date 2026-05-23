@@ -127,8 +127,17 @@ function skillItemBonus(skill) {
   return total;
 }
 
-// PF2 Kingmaker: Control DC = 14 + kingdom level + size-category modifier.
-function computeControlDC(k) { return 14 + k.level + sizeCategoryModifier(k.size); }
+// PF2 Kingmaker Control DC = Base DC (from the Kingdom Advancement table) + size-category modifier.
+// AoN: https://2e.aonprd.com/Rules.aspx?ID=1739
+const BASE_CONTROL_DC = [
+  null,                       // level 0 unused
+  14, 15, 16, 18, 20,         // 1-5
+  22, 23, 24, 26, 27,         // 6-10
+  28, 30, 31, 32, 34,         // 11-15
+  35, 36, 38, 39, 40,         // 16-20
+];
+function baseControlDC(level) { return BASE_CONTROL_DC[level] ?? null; }
+function computeControlDC(k) { return baseControlDC(k.level) + sizeCategoryModifier(k.size); }
 function sizeCategoryModifier(size) {
   if (size <= 9)   return 0;
   if (size <= 24)  return 1;
