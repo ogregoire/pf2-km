@@ -13,11 +13,87 @@
 <body>
   <div id="results">Running…</div>
   <script type="module">
-    import { suite, assertEqual, run } from './js/test-runner.js';
+    import { suite, assertEqual, assertClose, assertThrows, run } from './js/test-runner.js';
+    import { centerOf, cornersOf, labelFromCoord, coordFromLabel, neighbors } from './js/hex-grid.js';
 
     suite('test-runner sanity', ({ test }) => {
       test('assertEqual passes on equal values', () => {
         assertEqual(1 + 1, 2);
+      });
+    });
+
+    suite('hex-grid centerOf', ({ test }) => {
+      const cfg = { orientation: 'pointy-top', hexSize: 30, origin: { x: 40, y: 40 } };
+
+      test('row 0, col 0 → origin offset by half-width and size', () => {
+        const c = centerOf({ row: 0, col: 0 }, cfg);
+        assertClose(c.x, 40 + Math.sqrt(3) * 30 / 2);
+        assertClose(c.y, 40 + 30);
+      });
+
+      test('row 1 (odd) offsets by another half-width', () => {
+        const c = centerOf({ row: 1, col: 0 }, cfg);
+        assertClose(c.x, 40 + Math.sqrt(3) * 30); // half + half (odd offset)
+        assertClose(c.y, 40 + 30 + 1.5 * 30);
+      });
+    });
+
+    suite('hex-grid cornersOf', ({ test }) => {
+      const cfg = { orientation: 'pointy-top', hexSize: 30, origin: { x: 0, y: 0 } };
+
+      test('returns 6 corner points', () => {
+        const corners = cornersOf({ row: 0, col: 0 }, cfg);
+        assertEqual(corners.length, 6);
+      });
+
+      test('first corner is at angle 30° from center', () => {
+        const corners = cornersOf({ row: 0, col: 0 }, cfg);
+        const center = centerOf({ row: 0, col: 0 }, cfg);
+        const dx = corners[0].x - center.x;
+        const dy = corners[0].y - center.y;
+        assertClose(dx, 30 * Math.cos(Math.PI / 6));
+        assertClose(dy, 30 * Math.sin(Math.PI / 6));
+      });
+    });
+
+    suite('hex-grid label conversion', ({ test }) => {
+      test('labelFromCoord A-1 to coord', () => {
+        assertEqual(labelFromCoord({ row: 0, col: 1 }), 'A-1');
+      });
+
+      test('labelFromCoord F-21', () => {
+        assertEqual(labelFromCoord({ row: 5, col: 21 }), 'F-21');
+      });
+
+      test('coordFromLabel A-1', () => {
+        assertEqual(coordFromLabel('A-1'), { row: 0, col: 1 });
+      });
+
+      test('coordFromLabel F-21', () => {
+        assertEqual(coordFromLabel('F-21'), { row: 5, col: 21 });
+      });
+
+      test('coordFromLabel rejects invalid format', () => {
+        assertThrows(() => coordFromLabel('foo'));
+      });
+    });
+
+    suite('hex-grid neighbors', ({ test }) => {
+      test('row 0 (even) col 1 has 6 neighbors', () => {
+        const result = neighbors({ row: 0, col: 1 });
+        assertEqual(result.length, 6);
+      });
+
+      test('row 0 col 1 east neighbor', () => {
+        const result = neighbors({ row: 0, col: 1 });
+        assertEqual(result[0], { row: 0, col: 2 });
+      });
+
+      test('row 1 (odd) col 1 NW neighbor', () => {
+        const result = neighbors({ row: 1, col: 1 });
+        // For odd rows, NW is (row-1, col), not (row-1, col-1)
+        const nw = result.find((n) => n.row === 0 && n.col === 1);
+        assertEqual(nw, { row: 0, col: 1 });
       });
     });
 
