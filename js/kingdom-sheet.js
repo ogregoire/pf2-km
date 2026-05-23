@@ -21,7 +21,7 @@ const SKILL_FR = {
   engineering: 'Ingénierie',
   intrigue:    'Intrigue',
   magic:       'Magie',
-  wilderness:  'Nature sauv.',
+  wilderness:  'Nature sauvage',
   boating:     'Navigation',
   politics:    'Politique',
 };
