@@ -50,7 +50,6 @@
     { "role": "general",   "name": null, "pc": false, "invested": false, "vacancy": true },
     { "role": "emissary",  "name": null, "pc": false, "invested": false, "vacancy": true },
     { "role": "magister",  "name": null, "pc": false, "invested": false, "vacancy": true },
-    { "role": "marshal",   "name": null, "pc": false, "invested": false, "vacancy": true },
     { "role": "treasurer", "name": null, "pc": false, "invested": false, "vacancy": true },
     { "role": "viceroy",   "name": null, "pc": false, "invested": false, "vacancy": true },
     { "role": "warden",    "name": null, "pc": false, "invested": false, "vacancy": true }

@@ -39,13 +39,12 @@ const COMMODITIES = ['food', 'lumber', 'luxuries', 'ore', 'stone'];
 const COMMODITY_FR = { food: 'Nourriture', lumber: 'Bois', luxuries: 'Produits de luxe', ore: 'Minerai', stone: 'Pierre' };
 
 const LEADERSHIP_ROLES = [
-  'ruler', 'counselor', 'general', 'emissary', 'magister',
-  'marshal', 'treasurer', 'viceroy', 'warden',
+  'ruler', 'counselor', 'general', 'emissary',
+  'magister', 'treasurer', 'viceroy', 'warden',
 ];
 const ROLE_FR = {
   ruler: 'Souverain', counselor: 'Conseiller', general: 'Général', emissary: 'Émissaire',
-  magister: 'Magister', marshal: 'Maréchal', treasurer: 'Trésorier', viceroy: 'Vice-Roi',
-  warden: 'Gardien',
+  magister: 'Magister', treasurer: 'Trésorier', viceroy: 'Vice-Roi', warden: 'Gardien',
 };
 
 const PROF_RANKS = ['untrained', 'trained', 'expert', 'master', 'legendary'];
