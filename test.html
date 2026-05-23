@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>pf2-km tests</title>
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    body { padding: 24px; font-family: system-ui, monospace; }
+    ul { list-style: none; padding-left: 0; }
+    li { padding: 2px 0; }
+  </style>
+</head>
+<body>
+  <div id="results">Running…</div>
+  <script type="module">
+    import { suite, assertEqual, run } from './js/test-runner.js';
+
+    suite('test-runner sanity', ({ test }) => {
+      test('assertEqual passes on equal values', () => {
+        assertEqual(1 + 1, 2);
+      });
+    });
+
+    run(document.getElementById('results'));
+  </script>
+</body>
+</html>
