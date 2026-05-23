@@ -285,7 +285,9 @@ a:hover { color: #2a1f12; }
   border-bottom: 1px solid #c8a86c;
   padding-bottom: 2px;
 }
-.sheet .num { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet .num { text-align: center; font-variant-numeric: tabular-nums; }
+.sheet table thead th { text-align: center; }
+.sheet table thead th:first-child { text-align: left; }
 .sheet .num.big { font-family: 'Cinzel', serif; font-size: 1.2em; font-weight: 700; }
 .sheet .ability-mod {
   font-family: 'Cinzel', serif;
@@ -494,9 +496,6 @@ a:hover { color: #2a1f12; }
 }
 .sheet .rf-value.malus { color: #8a1c1c; }
 .sheet .t-ruin td.malus { color: #8a1c1c; }
-.sheet .t-ruin td.num { text-align: center; }
-.sheet .t-ruin thead th { text-align: center; }
-.sheet .t-ruin thead th:first-child { text-align: left; }
 .sheet .rf-sep { color: #c8a86c; margin: 0 4px; }
 
 /* Narrow stack for Feats + Caractéristiques on the right of skills */
