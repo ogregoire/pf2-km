@@ -16,9 +16,9 @@
   "eventCheckDC": 16,
   "abilities": {
     "culture":   { "score": 10, "partial": 0 },
-    "economy":   { "score": 12, "partial": 0 },
-    "loyalty":   { "score": 12, "partial": 0 },
-    "stability": { "score": 10, "partial": 0 }
+    "economy":   { "score": 14, "partial": 0 },
+    "loyalty":   { "score": 14, "partial": 0 },
+    "stability": { "score": 12, "partial": 0 }
   },
   "skills": {
     "agriculture": { "proficiency": "untrained" },
@@ -29,13 +29,13 @@
     "exploration": { "proficiency": "untrained" },
     "folklore":    { "proficiency": "untrained" },
     "industry":    { "proficiency": "trained" },
-    "intrigue":    { "proficiency": "untrained" },
+    "intrigue":    { "proficiency": "trained" },
     "magic":       { "proficiency": "untrained" },
     "politics":    { "proficiency": "untrained" },
     "scholarship": { "proficiency": "untrained" },
     "statecraft":  { "proficiency": "untrained" },
     "trade":       { "proficiency": "untrained" },
-    "warfare":     { "proficiency": "untrained" },
+    "warfare":     { "proficiency": "trained" },
     "wilderness":  { "proficiency": "untrained" }
   },
   "status": {
@@ -71,6 +71,7 @@
     { "role": "warden",    "name": null, "pc": false, "invested": false, "vacancy": true }
   ],
   "feats": [
+    { "id": "crush-dissent",   "name": "Crush Dissent",   "level": 1, "type": "charter" },
     { "id": "insider-trading", "name": "Insider Trading", "level": 1, "type": "government" }
   ],
   "settlements": ["esperance"],
