@@ -43,10 +43,10 @@
     "fame": 3,
     "infamy": 0,
     "ruin": {
-      "corruption": { "value": 0, "threshold": 10 },
-      "crime":      { "value": 2, "threshold": 10 },
-      "decay":      { "value": 0, "threshold": 10 },
-      "strife":     { "value": 1, "threshold": 10 }
+      "corruption": { "value": 0, "penalty": 0, "threshold": 10 },
+      "crime":      { "value": 2, "penalty": 0, "threshold": 10 },
+      "decay":      { "value": 0, "penalty": 0, "threshold": 10 },
+      "strife":     { "value": 1, "penalty": 0, "threshold": 10 }
     }
   },
   "treasury": {
