@@ -97,6 +97,54 @@
       });
     });
 
+    import { abilityModifier, proficiencyBonus, skillBonus, skillAbility } from './js/kingdom-math.js';
+
+    suite('kingdom-math abilityModifier', ({ test }) => {
+      test('10 → 0', () => assertEqual(abilityModifier(10), 0));
+      test('14 → 2', () => assertEqual(abilityModifier(14), 2));
+      test('11 → 0', () => assertEqual(abilityModifier(11), 0));
+      test('9 → -1',  () => assertEqual(abilityModifier(9), -1));
+      test('7 → -2',  () => assertEqual(abilityModifier(7), -2));
+    });
+
+    suite('kingdom-math proficiencyBonus', ({ test }) => {
+      test('untrained at any level → 0', () => assertEqual(proficiencyBonus('untrained', 4), 0));
+      test('trained at level 4 → 6',     () => assertEqual(proficiencyBonus('trained', 4), 6));
+      test('expert at level 4 → 8',      () => assertEqual(proficiencyBonus('expert', 4), 8));
+      test('master at level 4 → 10',     () => assertEqual(proficiencyBonus('master', 4), 10));
+      test('legendary at level 4 → 12',  () => assertEqual(proficiencyBonus('legendary', 4), 12));
+    });
+
+    suite('kingdom-math skillBonus', ({ test }) => {
+      const kingdom = {
+        level: 4,
+        abilities: {
+          culture:   { score: 14, partial: 0 },
+          economy:   { score: 16, partial: 0 },
+          loyalty:   { score: 12, partial: 0 },
+          stability: { score: 14, partial: 0 },
+        },
+        skills: {
+          agriculture: { proficiency: 'trained' },
+          arts:        { proficiency: 'untrained' },
+          trade:       { proficiency: 'expert' },
+        },
+      };
+      test('agriculture (trained, stability 14) → 2 + 6 = 8',
+        () => assertEqual(skillBonus('agriculture', kingdom), 8));
+      test('arts (untrained, culture 14) → 2 + 0 = 2',
+        () => assertEqual(skillBonus('arts', kingdom), 2));
+      test('trade (expert, economy 16) → 3 + 8 = 11',
+        () => assertEqual(skillBonus('trade', kingdom), 11));
+    });
+
+    suite('kingdom-math skillAbility', ({ test }) => {
+      test('warfare → loyalty', () => assertEqual(skillAbility('warfare'), 'loyalty'));
+      test('magic → culture',   () => assertEqual(skillAbility('magic'),   'culture'));
+      test('trade → economy',   () => assertEqual(skillAbility('trade'),   'economy'));
+      test('defense → stability', () => assertEqual(skillAbility('defense'), 'stability'));
+    });
+
     run(document.getElementById('results'));
   </script>
 </body>
