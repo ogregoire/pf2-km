@@ -7,18 +7,12 @@
 </head>
 <body>
   <main style="max-width: 720px; margin: 80px auto; padding: 24px;">
-    <h1 id="kingdom-name">…</h1>
-    <p>Welcome to the kingdom dashboard.</p>
+    <p>Welcome to the kingdom dashboard. Pick a screen:</p>
     <ul>
       <li><a href="map.html">Stolen Lands map</a></li>
       <li><a href="kingdom.html">Kingdom sheet</a></li>
     </ul>
   </main>
-  <script type="module">
-    import { loadJson } from './js/data.js';
-    const kingdom = await loadJson('data/kingdom.json');
-    document.getElementById('kingdom-name').textContent = kingdom.name;
-    document.title = `${kingdom.name} — Kingdom Dashboard`;
-  </script>
+  <script type="module" src="js/header.js"></script>
 </body>
 </html>

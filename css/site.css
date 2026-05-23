@@ -110,3 +110,27 @@ a { color: #6b3a13; }
 .sheet ul.feats { list-style: none; padding: 0; }
 .sheet ul.feats li { padding: 4px 0; }
 .sheet .group-label { font-weight: 700; color: #6b3a13; margin-top: 8px; }
+.site-header {
+  background: #2a1f12;
+  color: #f6efe1;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.site-header .brand {
+  font-weight: 700;
+  font-size: 1.2em;
+  color: #f6efe1;
+  text-decoration: none;
+}
+.site-header nav {
+  display: flex;
+  gap: 16px;
+}
+.site-header nav a {
+  color: #f6efe1;
+  text-decoration: none;
+}
+.site-header nav a:hover { text-decoration: underline; }
+.map-page .site-header { flex-shrink: 0; }
