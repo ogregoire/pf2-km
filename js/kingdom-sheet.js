@@ -1,27 +1,62 @@
 import { loadJson } from './data.js';
 import { abilityModifier, skillBonus, skillAbility } from './kingdom-math.js';
 
+// French labels matching the official Paizo French Kingmaker sheet.
 const SKILLS = [
-  'agriculture', 'arts', 'boating', 'defense', 'engineering', 'exploration',
-  'folklore', 'industry', 'intrigue', 'magic', 'politics', 'scholarship',
-  'statecraft', 'trade', 'warfare', 'wilderness',
+  'agriculture', 'warfare', 'arts', 'trade', 'defense', 'statecraft',
+  'scholarship', 'exploration', 'folklore', 'industry', 'engineering',
+  'intrigue', 'magic', 'wilderness', 'boating', 'politics',
 ];
+const SKILL_FR = {
+  agriculture: 'Agriculture',
+  warfare:     'Art de la guerre',
+  arts:        'Arts',
+  trade:       'Commerce',
+  defense:     'Défense',
+  statecraft:  'Diplomatie',
+  scholarship: 'Érudition',
+  exploration: 'Exploration',
+  folklore:    'Folklore',
+  industry:    'Industrie',
+  engineering: 'Ingénierie',
+  intrigue:    'Intrigue',
+  magic:       'Magie',
+  wilderness:  'Nature sauv.',
+  boating:     'Navigation',
+  politics:    'Politique',
+};
+
 const ABILITIES = ['culture', 'economy', 'loyalty', 'stability'];
-const ABILITY_SHORT = { culture: 'Cul', economy: 'Eco', loyalty: 'Loy', stability: 'Sta' };
+const ABILITY_FR = { culture: 'Culture', economy: 'Économie', loyalty: 'Loyauté', stability: 'Stabilité' };
+const ABILITY_SHORT_FR = { culture: 'Cul', economy: 'Éco', loyalty: 'Loy', stability: 'Sta' };
+
 const RUIN_TRACKS = ['corruption', 'crime', 'decay', 'strife'];
-const COMMODITIES = ['food', 'lumber', 'stone', 'ore', 'luxuries'];
+const RUIN_FR = { corruption: 'Corruption', crime: 'Crime', decay: 'Décadence', strife: 'Discorde' };
+
+const COMMODITIES = ['food', 'lumber', 'luxuries', 'ore', 'stone'];
+const COMMODITY_FR = { food: 'Nourriture', lumber: 'Bois', luxuries: 'Produits de luxe', ore: 'Minerai', stone: 'Pierre' };
+
 const LEADERSHIP_ROLES = [
   'ruler', 'counselor', 'general', 'emissary', 'magister',
   'marshal', 'treasurer', 'viceroy', 'warden',
 ];
+const ROLE_FR = {
+  ruler: 'Souverain', counselor: 'Conseiller', general: 'Général', emissary: 'Émissaire',
+  magister: 'Magister', marshal: 'Maréchal', treasurer: 'Trésorier', viceroy: 'Vice-Roi',
+  warden: 'Gardien',
+};
+
 const PROF_RANKS = ['untrained', 'trained', 'expert', 'master', 'legendary'];
+
 const WORK_SITE_TYPES = [
-  { key: 'farmland',    label: 'Farmlands' },
-  { key: 'lumber-camp', label: 'Lumber camps' },
+  { key: 'farmland',    label: 'Terres agricoles' },
+  { key: 'lumber-camp', label: 'Camps de bûcherons' },
   { key: 'mine',        label: 'Mines' },
-  { key: 'quarry',      label: 'Quarries' },
-  { key: 'fishery',     label: 'Fisheries' },
+  { key: 'quarry',      label: 'Carrières' },
+  { key: 'fishery',     label: 'Pêcheries' },
 ];
+
+const FEAT_TYPE_FR = { kingdom: 'Royaume', government: 'Gouvernement', charter: 'Charte', heartland: 'Cœur du royaume' };
 
 const [kingdom, settlements, hexes] = await Promise.all([
   loadJson('data/kingdom.json'),
@@ -29,9 +64,12 @@ const [kingdom, settlements, hexes] = await Promise.all([
   loadJson('data/hexes.json'),
 ]);
 
-document.title = `${kingdom.name} — Kingdom Sheet`;
+document.title = `${kingdom.name} — Feuille de royaume`;
 
 const workSiteCounts = countWorkSites(hexes);
+const controlDC = computeControlDC(kingdom);
+const sizeMod = sizeCategoryModifier(kingdom.size);
+const unrestPenalty = computeUnrestPenalty(kingdom.status.unrest);
 
 const sheet = document.getElementById('sheet');
 sheet.innerHTML = `
@@ -42,19 +80,27 @@ sheet.innerHTML = `
     ${renderLeadership(kingdom)}
   </div>
   <div class="sheet-row">
-    ${renderSkills(kingdom, settlements)}
-    ${renderFeats(kingdom)}
+    ${renderSkills(kingdom)}
+    <div class="col-narrow narrow-stack">
+      ${renderFeats(kingdom)}
+      ${renderSpecialAbilities(kingdom)}
+    </div>
   </div>
   <div class="sheet-row">
-    ${renderTreasury(kingdom)}
+    ${renderCommodities(kingdom)}
     ${renderWorkSites(workSiteCounts)}
-    ${renderSettlements(kingdom, settlements)}
+    ${renderTradeBlock(kingdom)}
+  </div>
+  <div class="sheet-row">
+    ${renderCommunities(kingdom, settlements)}
+    ${renderRelations(kingdom)}
+    ${renderOngoingEvents(kingdom)}
   </div>
   ${renderNotes(kingdom)}
 `;
 
 function fmt(n) { return n >= 0 ? `+${n}` : `${n}`; }
-function cap(s) { return s[0].toUpperCase() + s.slice(1); }
+function fmtCap(n) { return n > 0 ? `+${n}` : `${n}`; }
 
 function countWorkSites(hexes) {
   const counts = Object.fromEntries(WORK_SITE_TYPES.map((t) => [t.key, 0]));
@@ -81,30 +127,70 @@ function skillItemBonus(skill) {
   return total;
 }
 
+// PF2 Kingmaker: Control DC = 14 + kingdom level + size-category modifier.
+function computeControlDC(k) { return 14 + k.level + sizeCategoryModifier(k.size); }
+function sizeCategoryModifier(size) {
+  if (size <= 9)   return 0;
+  if (size <= 24)  return 1;
+  if (size <= 49)  return 2;
+  if (size <= 99)  return 3;
+  return 4;
+}
+
+// PF2 Kingmaker unrest penalties on kingdom checks.
+function computeUnrestPenalty(unrest) {
+  if (unrest >= 15) return -4;
+  if (unrest >= 10) return -3;
+  if (unrest >= 5)  return -2;
+  if (unrest >= 1)  return -1;
+  return 0;
+}
+
 function renderIdentity(k) {
   const xpPct = Math.min(100, Math.round(100 * k.xp / k.xpToNext));
+  const capital = k.capital && settlements[k.capital] ? settlements[k.capital].name : (k.capital || '—');
+  const rdBonusStr = k.resourceDieBonus ? `${fmtCap(k.resourceDieBonus)}` : '0';
   return `
     <section class="identity">
       <div class="identity-main">
+        <div class="identity-label">Nom du royaume</div>
         <h1>${escapeHtml(k.name)}</h1>
         <dl class="identity-meta">
-          <dt>Charter</dt><dd>${escapeHtml(k.charter)}</dd>
-          <dt>Heartland</dt><dd>${escapeHtml(k.heartland)}</dd>
-          <dt>Government</dt><dd>${escapeHtml(k.government)}</dd>
-          <dt>Founded</dt><dd>${escapeHtml(k.founded)}</dd>
+          <dt>Charte</dt><dd>${escapeHtml(k.charter)}</dd>
+          <dt>Cœur du royaume</dt><dd>${escapeHtml(k.heartland)}</dd>
+          <dt>Gouvernement</dt><dd>${escapeHtml(k.government)}</dd>
+          <dt>Capitale</dt><dd>${escapeHtml(capital)}</dd>
         </dl>
       </div>
       <div class="identity-stats">
-        <div class="stat-box"><div class="stat-label">Size</div><div class="stat-value">${k.size}</div></div>
-        <div class="stat-box"><div class="stat-label">Level</div><div class="stat-value">${k.level}</div></div>
-        <div class="stat-box stat-xp">
-          <div class="stat-label">XP</div>
-          <div class="stat-value">${k.xp}<span class="stat-of"> / ${k.xpToNext}</span></div>
-          <div class="bar"><span style="width: ${xpPct}%"></span></div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-label">Taille</div><div class="stat-value">${k.size}</div></div>
+          <div class="stat-box"><div class="stat-label">Près</div><div class="stat-value">${k.pres ?? 0}</div></div>
+          <div class="stat-box"><div class="stat-label">PX</div><div class="stat-value">${k.xp}</div></div>
+          <div class="stat-box"><div class="stat-label">Max</div><div class="stat-value">${k.xpToNext}</div></div>
         </div>
-        <div class="stat-box"><div class="stat-label">Unrest</div><div class="stat-value">${k.status.unrest}</div></div>
-        <div class="stat-box"><div class="stat-label">Fame</div><div class="stat-value">${k.status.fame}</div></div>
-        <div class="stat-box"><div class="stat-label">Infamy</div><div class="stat-value">${k.status.infamy}</div></div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-label">Clous</div><div class="stat-value">${k.status.fame}</div></div>
+          <div class="stat-box"><div class="stat-label">Niveau</div><div class="stat-value">${k.level}</div></div>
+          <div class="stat-box"><div class="stat-label">Infamie</div><div class="stat-value">${k.status.infamy}</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box stat-xp">
+            <div class="stat-label">XP</div>
+            <div class="bar"><span style="width: ${xpPct}%"></span></div>
+            <div class="stat-of">${k.xp} / ${k.xpToNext}</div>
+          </div>
+        </div>
+        <div class="stat-row dice-row">
+          <div class="stat-box dice-box">
+            <div class="stat-label">Dés de ressources</div>
+            <div class="stat-value dice">${escapeHtml(k.resourceDice || '—')}</div>
+          </div>
+          <div class="stat-box dice-box">
+            <div class="stat-label">Dés bonus</div>
+            <div class="stat-value dice">${rdBonusStr}</div>
+          </div>
+        </div>
       </div>
     </section>
   `;
@@ -119,19 +205,30 @@ function renderAbilities(k) {
       : '';
     return `
       <tr>
-        <th>${cap(a)}</th>
+        <th>${ABILITY_FR[a]}</th>
         <td class="ability-mod">${fmt(mod)}</td>
         <td class="ability-score">${score}${partial}</td>
       </tr>
     `;
   }).join('');
+  const baseDC = controlDC - sizeMod;
   return `
     <section class="col-equal">
-      <h2>Abilities</h2>
+      <h2>Caractéristiques</h2>
       <table class="t-ability">
-        <thead><tr><th></th><th>Modifier</th><th>Score</th></tr></thead>
+        <thead><tr><th></th><th>Modificateur</th><th>Valeur</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
+      <div class="control-dc">
+        <div class="cdc-title">DD de contrôle</div>
+        <div class="cdc-formula">
+          <span class="cdc-cell"><div class="cdc-label">Base</div><div class="cdc-value">${baseDC}</div></span>
+          <span class="cdc-op">+</span>
+          <span class="cdc-cell"><div class="cdc-label">Taille</div><div class="cdc-value">${fmtCap(sizeMod)}</div></span>
+          <span class="cdc-op">=</span>
+          <span class="cdc-cell cdc-total"><div class="cdc-label">DD</div><div class="cdc-value">${controlDC}</div></span>
+        </div>
+      </div>
     </section>
   `;
 }
@@ -142,20 +239,34 @@ function renderRuin(k) {
     const pct = Math.min(100, Math.round(100 * r.value / r.threshold));
     return `
       <tr>
-        <th>${cap(t)}</th>
+        <th>${RUIN_FR[t]}</th>
         <td class="num">${r.value}</td>
         <td class="num">${r.threshold}</td>
         <td><div class="bar"><span style="width: ${pct}%"></span></div></td>
       </tr>
     `;
   }).join('');
+  const malusStr = unrestPenalty ? unrestPenalty : '—';
   return `
     <section class="col-equal">
-      <h2>Ruin</h2>
+      <h2>Ruines</h2>
       <table class="t-ruin">
-        <thead><tr><th>Track</th><th>Val</th><th>Thr</th><th></th></tr></thead>
+        <thead><tr><th>Type</th><th>Val.</th><th>Seuil</th><th></th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
+      <div class="ruin-footer">
+        <div class="rf-row">
+          <span class="rf-label">Agitation</span>
+          <span class="rf-value">${k.status.unrest}</span>
+          <span class="rf-sep">·</span>
+          <span class="rf-label">Malus</span>
+          <span class="rf-value malus">${malusStr}</span>
+        </div>
+        <div class="rf-row">
+          <span class="rf-label">Consommation</span>
+          <span class="rf-value">${k.consumption ?? 0}</span>
+        </div>
+      </div>
     </section>
   `;
 }
@@ -168,7 +279,7 @@ function renderLeadership(k) {
       return `
         <tr>
           <td class="check">☐</td>
-          <th>${cap(role)}</th>
+          <th>${ROLE_FR[role]}</th>
           <td class="vacancy">Vacant</td>
         </tr>
       `;
@@ -176,16 +287,16 @@ function renderLeadership(k) {
     return `
       <tr>
         <td class="check">${entry.invested ? '☑' : '☐'}</td>
-        <th>${cap(role)}</th>
-        <td>${escapeHtml(entry.name)}${entry.pc ? ' <span class="pc-tag">PC</span>' : ''}</td>
+        <th>${ROLE_FR[role]}</th>
+        <td>${escapeHtml(entry.name)}${entry.pc ? ' <span class="pc-tag">PJ</span>' : ''}</td>
       </tr>
     `;
   }).join('');
   return `
     <section class="col-equal">
-      <h2>Leadership</h2>
+      <h2>Dirigeants</h2>
       <table class="t-leadership">
-        <thead><tr><th>Inv.</th><th>Role</th><th>Name</th></tr></thead>
+        <thead><tr><th>Inv.</th><th>Rôle</th><th>Nom du personnage</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </section>
@@ -206,23 +317,31 @@ function renderSkills(k) {
     }).join('');
     return `
       <tr>
-        <th>${cap(s)}</th>
-        <td class="abr">${ABILITY_SHORT[ability]}</td>
+        <th>${SKILL_FR[s]}</th>
+        <td class="abr">${ABILITY_SHORT_FR[ability]}</td>
         <td class="dots">${dots}</td>
-        <td class="num">${fmt(base)}</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
         <td class="num">${item ? `+${item}` : '—'}</td>
+        <td class="num">—</td>
         <td class="num total">${fmt(total)}</td>
       </tr>
     `;
   }).join('');
   return `
     <section class="col-wide">
-      <h2>Skills</h2>
+      <h2>Compétences</h2>
       <table class="t-skills">
         <thead>
           <tr>
-            <th>Skill</th><th>Ab.</th><th>Prof.</th>
-            <th>Base</th><th>Item</th><th>Total</th>
+            <th>Compétence</th>
+            <th title="Caractéristique">Carac.</th>
+            <th title="Maîtrise">Mâît.</th>
+            <th>Statut</th>
+            <th>Circ.</th>
+            <th>Objet</th>
+            <th>Autre</th>
+            <th>Total</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -233,84 +352,138 @@ function renderSkills(k) {
 
 function renderFeats(k) {
   if (!k.feats.length) {
-    return '<section class="col-narrow"><h2>Feats</h2><p>None.</p></section>';
+    return '<section><h2>Dons</h2><p>Aucun.</p></section>';
   }
   const groups = {};
   for (const f of k.feats) (groups[f.type] ||= []).push(f);
   const html = Object.entries(groups).map(([type, list]) => {
     const items = list.map((f) =>
-      `<li><strong>${escapeHtml(f.name)}</strong> <small>L${f.level}</small></li>`,
+      `<li><strong>${escapeHtml(f.name)}</strong> <small>N${f.level}</small></li>`,
     ).join('');
-    return `<div class="group-label">${cap(type)}</div><ul class="feats">${items}</ul>`;
+    return `<div class="group-label">${FEAT_TYPE_FR[type] || type}</div><ul class="feats">${items}</ul>`;
   }).join('');
-  return `<section class="col-narrow"><h2>Feats</h2>${html}</section>`;
+  return `<section><h2>Dons</h2>${html}</section>`;
 }
 
-function renderTreasury(k) {
-  const rows = COMMODITIES.map((c) => {
+function renderSpecialAbilities(k) {
+  const list = k.specialAbilities || [];
+  if (!list.length) return '<section><h2>Caractéristiques</h2><p>Aucune.</p></section>';
+  const items = list.map((a) => `
+    <li>
+      <strong>${escapeHtml(a.name)}</strong>
+      ${a.source ? `<small class="src">(${escapeHtml(a.source)})</small>` : ''}
+      ${a.description ? `<div class="sa-desc">${escapeHtml(a.description)}</div>` : ''}
+    </li>
+  `).join('');
+  return `
+    <section>
+      <h2>Caractéristiques</h2>
+      <ul class="special-abilities">${items}</ul>
+    </section>
+  `;
+}
+
+function renderCommodities(k) {
+  const cells = COMMODITIES.map((c) => {
     const co = k.treasury.commodities[c];
     const pct = Math.min(100, Math.round(100 * co.stored / co.capacity));
     return `
-      <tr>
-        <th>${cap(c)}</th>
-        <td class="num">${co.stored} / ${co.capacity}</td>
-        <td><div class="bar"><span style="width: ${pct}%"></span></div></td>
-      </tr>
+      <div class="commodity-cell">
+        <div class="commodity-label">${COMMODITY_FR[c]}</div>
+        <div class="commodity-value">${co.stored}<span class="of">/${co.capacity}</span></div>
+        <div class="bar"><span style="width: ${pct}%"></span></div>
+      </div>
     `;
   }).join('');
   return `
     <section class="col-equal">
-      <h2>Treasury</h2>
+      <h2>Marchandises</h2>
       <div class="rp-box">
-        <div class="rp-label">Resource Points</div>
+        <div class="rp-label">Points de ressources</div>
         <div class="rp-value">${k.treasury.rp}</div>
       </div>
-      <table class="t-commodities">
-        <tbody>${rows}</tbody>
-      </table>
+      <div class="commodity-grid">${cells}</div>
     </section>
   `;
 }
 
 function renderWorkSites(counts) {
-  const rows = WORK_SITE_TYPES.map((t) => `
-    <tr>
-      <th>${t.label}</th>
-      <td class="num big">${counts[t.key] || 0}</td>
-    </tr>
+  const cells = WORK_SITE_TYPES.map((t) => `
+    <div class="ws-cell">
+      <div class="ws-label">${t.label}</div>
+      <div class="ws-value">${counts[t.key] || 0}</div>
+    </div>
   `).join('');
   return `
     <section class="col-equal">
-      <h2>Work sites</h2>
-      <table class="t-worksites">
-        <tbody>${rows}</tbody>
-      </table>
+      <h2>Sites d'exploitation</h2>
+      <div class="ws-grid">${cells}</div>
     </section>
   `;
 }
 
-function renderSettlements(k, settlements) {
-  if (!k.settlements.length) {
-    return '<section class="col-equal"><h2>Settlements</h2><p>None.</p></section>';
-  }
-  const items = k.settlements.map((id) => {
+function renderTradeBlock(k) {
+  const agreements = k.tradeAgreements || [];
+  const list = agreements.length
+    ? `<ul class="trade-list">${agreements.map((t) => `
+        <li>
+          <strong>${escapeHtml(t.nation)}</strong>
+          ${t.notes ? `<div class="ta-notes">${escapeHtml(t.notes)}</div>` : ''}
+        </li>
+      `).join('')}</ul>`
+    : '<p class="muted">Aucun accord.</p>';
+  return `
+    <section class="col-equal">
+      <h2>Accords commerciaux</h2>
+      ${list}
+      <div class="event-dc">
+        <div class="ed-label">DD test d'événement</div>
+        <div class="ed-value">${k.eventCheckDC ?? '—'}</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderCommunities(k, settlements) {
+  const settlementItems = k.settlements.map((id) => {
     const s = settlements[id];
-    if (!s) return `<li><em>Unknown: ${escapeHtml(id)}</em></li>`;
+    if (!s) return `<li><em>Inconnue : ${escapeHtml(id)}</em></li>`;
     return `
       <li>
         <a href="settlement.html?id=${encodeURIComponent(id)}">
           <strong>${escapeHtml(s.name)}</strong>
-          <small>${escapeHtml(s.type)} · L${s.level} · pop. ${s.population}</small>
+          <small>${escapeHtml(s.type)} · N${s.level} · pop. ${s.population}</small>
         </a>
       </li>
     `;
   }).join('');
+  const settlementsHtml = k.settlements.length
+    ? `<ul class="settlement-list">${settlementItems}</ul>`
+    : '';
+  const notesHtml = k.communities
+    ? `<div class="freeform">${escapeHtml(k.communities)}</div>`
+    : '';
   return `
     <section class="col-equal">
-      <h2>Settlements</h2>
-      <ul class="settlement-list">${items}</ul>
+      <h2>Communautés</h2>
+      ${settlementsHtml}
+      ${notesHtml}
     </section>
   `;
+}
+
+function renderRelations(k) {
+  const body = k.relations
+    ? `<div class="freeform">${escapeHtml(k.relations)}</div>`
+    : '<p class="muted">—</p>';
+  return `<section class="col-equal"><h2>Relations</h2>${body}</section>`;
+}
+
+function renderOngoingEvents(k) {
+  const body = k.ongoingEvents
+    ? `<div class="freeform">${escapeHtml(k.ongoingEvents)}</div>`
+    : '<p class="muted">Aucun.</p>';
+  return `<section class="col-equal"><h2>Événements en cours</h2>${body}</section>`;
 }
 
 function renderNotes(k) {

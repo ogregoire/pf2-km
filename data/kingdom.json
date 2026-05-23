@@ -7,7 +7,13 @@
   "charter": "Conquest",
   "heartland": "Forest",
   "government": "Republic",
+  "capital": "tuskdale",
   "founded": "Kuthona 4710 AR",
+  "pres": 0,
+  "resourceDice": "4d6",
+  "resourceDieBonus": 0,
+  "consumption": 2,
+  "eventCheckDC": 16,
   "abilities": {
     "culture":   { "score": 14, "partial": 0 },
     "economy":   { "score": 16, "partial": 0 },
@@ -69,5 +75,15 @@
     { "id": "civic-planning", "name": "Civic Planning", "level": 3, "type": "government" }
   ],
   "settlements": ["tuskdale"],
+  "specialAbilities": [
+    { "name": "Forest Stewards", "source": "Heartland (Forest)", "description": "Wilderness checks gain a +1 circumstance bonus when claiming forest hexes." },
+    { "name": "Spoils of War", "source": "Charter (Conquest)", "description": "Claiming a hex with a cleared encounter grants 1 RP." }
+  ],
+  "tradeAgreements": [
+    { "nation": "Brevoy", "notes": "Wood and iron exchange — renews each Spring." }
+  ],
+  "communities": "Sootscale kobold tribe maintains its own enclave south of Old Sycamore (allied).",
+  "relations": "Allied with the Sootscale tribe. Neutral with Brevoy. Tense with Pitax.",
+  "ongoingEvents": "Squirrel infestation in the southern farmlands (turn 2 of 3).",
   "notes": "Year 3 of the reclamation."
 }
