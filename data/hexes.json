@@ -1,18 +1,1755 @@
 [
-  { "id": "A-1", "coord": { "row": 0, "col": 1 }, "terrain": "plains",   "status": "none" },
-  { "id": "B-2", "coord": { "row": 1, "col": 2 }, "terrain": "forest",   "status": "reconnoitered" },
-  { "id": "C-3", "coord": { "row": 2, "col": 3 }, "terrain": "hills",    "status": "mapped" },
-  { "id": "D-4", "coord": { "row": 3, "col": 4 }, "terrain": "plains",   "status": "claimed",
-    "improvement": { "type": "farmland" },
-    "resources": [{ "type": "food", "amount": 1 }] },
-  { "id": "E-5", "coord": { "row": 4, "col": 5 }, "terrain": "hills",    "status": "claimed",
-    "improvement": { "type": "work-site", "subtype": "quarry" },
-    "resources": [{ "type": "stone", "amount": 1 }] },
-  { "id": "F-21","coord": { "row": 5, "col": 9 }, "terrain": "forest",   "status": "claimed",
-    "improvement": { "type": "settlement", "settlementId": "tuskdale" },
-    "resources": [{ "type": "lumber", "amount": 1 }],
-    "name": "Old Sycamore",
-    "notes": "Site of the kobold–mite war" },
-  { "id": "G-7", "coord": { "row": 6, "col": 7 }, "terrain": "forest",   "status": "cleared",
-    "resources": [{ "type": "lumber", "amount": 1 }] }
+  {
+    "id": "A-0",
+    "coord": {
+      "row": 0,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-1",
+    "coord": {
+      "row": 0,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-2",
+    "coord": {
+      "row": 0,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-3",
+    "coord": {
+      "row": 0,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-4",
+    "coord": {
+      "row": 0,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-5",
+    "coord": {
+      "row": 0,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-6",
+    "coord": {
+      "row": 0,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-7",
+    "coord": {
+      "row": 0,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-8",
+    "coord": {
+      "row": 0,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-9",
+    "coord": {
+      "row": 0,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-10",
+    "coord": {
+      "row": 0,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-11",
+    "coord": {
+      "row": 0,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-12",
+    "coord": {
+      "row": 0,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-13",
+    "coord": {
+      "row": 0,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-14",
+    "coord": {
+      "row": 0,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "A-15",
+    "coord": {
+      "row": 0,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-0",
+    "coord": {
+      "row": 1,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-1",
+    "coord": {
+      "row": 1,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-2",
+    "coord": {
+      "row": 1,
+      "col": 2
+    },
+    "terrain": "forest",
+    "status": "reconnoitered"
+  },
+  {
+    "id": "B-3",
+    "coord": {
+      "row": 1,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-4",
+    "coord": {
+      "row": 1,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-5",
+    "coord": {
+      "row": 1,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-6",
+    "coord": {
+      "row": 1,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-7",
+    "coord": {
+      "row": 1,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-8",
+    "coord": {
+      "row": 1,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-9",
+    "coord": {
+      "row": 1,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-10",
+    "coord": {
+      "row": 1,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-11",
+    "coord": {
+      "row": 1,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-12",
+    "coord": {
+      "row": 1,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-13",
+    "coord": {
+      "row": 1,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-14",
+    "coord": {
+      "row": 1,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "B-15",
+    "coord": {
+      "row": 1,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-0",
+    "coord": {
+      "row": 2,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-1",
+    "coord": {
+      "row": 2,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-2",
+    "coord": {
+      "row": 2,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-3",
+    "coord": {
+      "row": 2,
+      "col": 3
+    },
+    "terrain": "hills",
+    "status": "mapped"
+  },
+  {
+    "id": "C-4",
+    "coord": {
+      "row": 2,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-5",
+    "coord": {
+      "row": 2,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-6",
+    "coord": {
+      "row": 2,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-7",
+    "coord": {
+      "row": 2,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-8",
+    "coord": {
+      "row": 2,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-9",
+    "coord": {
+      "row": 2,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-10",
+    "coord": {
+      "row": 2,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-11",
+    "coord": {
+      "row": 2,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-12",
+    "coord": {
+      "row": 2,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-13",
+    "coord": {
+      "row": 2,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-14",
+    "coord": {
+      "row": 2,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "C-15",
+    "coord": {
+      "row": 2,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-0",
+    "coord": {
+      "row": 3,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-1",
+    "coord": {
+      "row": 3,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-2",
+    "coord": {
+      "row": 3,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-3",
+    "coord": {
+      "row": 3,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-4",
+    "coord": {
+      "row": 3,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "claimed",
+    "improvement": {
+      "type": "farmland"
+    },
+    "resources": [
+      {
+        "type": "food",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "D-5",
+    "coord": {
+      "row": 3,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-6",
+    "coord": {
+      "row": 3,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-7",
+    "coord": {
+      "row": 3,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-8",
+    "coord": {
+      "row": 3,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-9",
+    "coord": {
+      "row": 3,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-10",
+    "coord": {
+      "row": 3,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-11",
+    "coord": {
+      "row": 3,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-12",
+    "coord": {
+      "row": 3,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-13",
+    "coord": {
+      "row": 3,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-14",
+    "coord": {
+      "row": 3,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "D-15",
+    "coord": {
+      "row": 3,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-0",
+    "coord": {
+      "row": 4,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-1",
+    "coord": {
+      "row": 4,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-2",
+    "coord": {
+      "row": 4,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-3",
+    "coord": {
+      "row": 4,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-4",
+    "coord": {
+      "row": 4,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-5",
+    "coord": {
+      "row": 4,
+      "col": 5
+    },
+    "terrain": "hills",
+    "status": "claimed",
+    "improvement": {
+      "type": "work-site",
+      "subtype": "quarry"
+    },
+    "resources": [
+      {
+        "type": "stone",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "E-6",
+    "coord": {
+      "row": 4,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-7",
+    "coord": {
+      "row": 4,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-8",
+    "coord": {
+      "row": 4,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-9",
+    "coord": {
+      "row": 4,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-10",
+    "coord": {
+      "row": 4,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-11",
+    "coord": {
+      "row": 4,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-12",
+    "coord": {
+      "row": 4,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-13",
+    "coord": {
+      "row": 4,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-14",
+    "coord": {
+      "row": 4,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "E-15",
+    "coord": {
+      "row": 4,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-0",
+    "coord": {
+      "row": 5,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-1",
+    "coord": {
+      "row": 5,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-2",
+    "coord": {
+      "row": 5,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-3",
+    "coord": {
+      "row": 5,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-4",
+    "coord": {
+      "row": 5,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-5",
+    "coord": {
+      "row": 5,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-6",
+    "coord": {
+      "row": 5,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-7",
+    "coord": {
+      "row": 5,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-8",
+    "coord": {
+      "row": 5,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-9",
+    "coord": {
+      "row": 5,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-10",
+    "coord": {
+      "row": 5,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-11",
+    "coord": {
+      "row": 5,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-12",
+    "coord": {
+      "row": 5,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-13",
+    "coord": {
+      "row": 5,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-14",
+    "coord": {
+      "row": 5,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "F-15",
+    "coord": {
+      "row": 5,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-0",
+    "coord": {
+      "row": 6,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-1",
+    "coord": {
+      "row": 6,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-2",
+    "coord": {
+      "row": 6,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-3",
+    "coord": {
+      "row": 6,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-4",
+    "coord": {
+      "row": 6,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-5",
+    "coord": {
+      "row": 6,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-6",
+    "coord": {
+      "row": 6,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-7",
+    "coord": {
+      "row": 6,
+      "col": 7
+    },
+    "terrain": "forest",
+    "status": "cleared",
+    "resources": [
+      {
+        "type": "lumber",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "G-8",
+    "coord": {
+      "row": 6,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-9",
+    "coord": {
+      "row": 6,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-10",
+    "coord": {
+      "row": 6,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-11",
+    "coord": {
+      "row": 6,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-12",
+    "coord": {
+      "row": 6,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-13",
+    "coord": {
+      "row": 6,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-14",
+    "coord": {
+      "row": 6,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "G-15",
+    "coord": {
+      "row": 6,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-0",
+    "coord": {
+      "row": 7,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-1",
+    "coord": {
+      "row": 7,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-2",
+    "coord": {
+      "row": 7,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-3",
+    "coord": {
+      "row": 7,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-4",
+    "coord": {
+      "row": 7,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-5",
+    "coord": {
+      "row": 7,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-6",
+    "coord": {
+      "row": 7,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-7",
+    "coord": {
+      "row": 7,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-8",
+    "coord": {
+      "row": 7,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-9",
+    "coord": {
+      "row": 7,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-10",
+    "coord": {
+      "row": 7,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-11",
+    "coord": {
+      "row": 7,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-12",
+    "coord": {
+      "row": 7,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-13",
+    "coord": {
+      "row": 7,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-14",
+    "coord": {
+      "row": 7,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "H-15",
+    "coord": {
+      "row": 7,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-0",
+    "coord": {
+      "row": 8,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-1",
+    "coord": {
+      "row": 8,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-2",
+    "coord": {
+      "row": 8,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-3",
+    "coord": {
+      "row": 8,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-4",
+    "coord": {
+      "row": 8,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-5",
+    "coord": {
+      "row": 8,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-6",
+    "coord": {
+      "row": 8,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-7",
+    "coord": {
+      "row": 8,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-8",
+    "coord": {
+      "row": 8,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-9",
+    "coord": {
+      "row": 8,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-10",
+    "coord": {
+      "row": 8,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-11",
+    "coord": {
+      "row": 8,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-12",
+    "coord": {
+      "row": 8,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-13",
+    "coord": {
+      "row": 8,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-14",
+    "coord": {
+      "row": 8,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "I-15",
+    "coord": {
+      "row": 8,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-0",
+    "coord": {
+      "row": 9,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-1",
+    "coord": {
+      "row": 9,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-2",
+    "coord": {
+      "row": 9,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-3",
+    "coord": {
+      "row": 9,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-4",
+    "coord": {
+      "row": 9,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-5",
+    "coord": {
+      "row": 9,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-6",
+    "coord": {
+      "row": 9,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-7",
+    "coord": {
+      "row": 9,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-8",
+    "coord": {
+      "row": 9,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-9",
+    "coord": {
+      "row": 9,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-10",
+    "coord": {
+      "row": 9,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-11",
+    "coord": {
+      "row": 9,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-12",
+    "coord": {
+      "row": 9,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-13",
+    "coord": {
+      "row": 9,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-14",
+    "coord": {
+      "row": 9,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "J-15",
+    "coord": {
+      "row": 9,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-0",
+    "coord": {
+      "row": 10,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-1",
+    "coord": {
+      "row": 10,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-2",
+    "coord": {
+      "row": 10,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-3",
+    "coord": {
+      "row": 10,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-4",
+    "coord": {
+      "row": 10,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-5",
+    "coord": {
+      "row": 10,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-6",
+    "coord": {
+      "row": 10,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-7",
+    "coord": {
+      "row": 10,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-8",
+    "coord": {
+      "row": 10,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-9",
+    "coord": {
+      "row": 10,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-10",
+    "coord": {
+      "row": 10,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-11",
+    "coord": {
+      "row": 10,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-12",
+    "coord": {
+      "row": 10,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-13",
+    "coord": {
+      "row": 10,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-14",
+    "coord": {
+      "row": 10,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "K-15",
+    "coord": {
+      "row": 10,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-0",
+    "coord": {
+      "row": 11,
+      "col": 0
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-1",
+    "coord": {
+      "row": 11,
+      "col": 1
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-2",
+    "coord": {
+      "row": 11,
+      "col": 2
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-3",
+    "coord": {
+      "row": 11,
+      "col": 3
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-4",
+    "coord": {
+      "row": 11,
+      "col": 4
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-5",
+    "coord": {
+      "row": 11,
+      "col": 5
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-6",
+    "coord": {
+      "row": 11,
+      "col": 6
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-7",
+    "coord": {
+      "row": 11,
+      "col": 7
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-8",
+    "coord": {
+      "row": 11,
+      "col": 8
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-9",
+    "coord": {
+      "row": 11,
+      "col": 9
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-10",
+    "coord": {
+      "row": 11,
+      "col": 10
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-11",
+    "coord": {
+      "row": 11,
+      "col": 11
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-12",
+    "coord": {
+      "row": 11,
+      "col": 12
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-13",
+    "coord": {
+      "row": 11,
+      "col": 13
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-14",
+    "coord": {
+      "row": 11,
+      "col": 14
+    },
+    "terrain": "plains",
+    "status": "none"
+  },
+  {
+    "id": "L-15",
+    "coord": {
+      "row": 11,
+      "col": 15
+    },
+    "terrain": "plains",
+    "status": "none"
+  }
 ]
