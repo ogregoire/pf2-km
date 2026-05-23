@@ -245,10 +245,10 @@ function computeUnrestPenalty(unrest) {
 
 // PF2 Kingmaker event check DC = 16 base, reduced by 5 for each turn since the
 // last event (so it gets easier the longer events have been quiet); resets to 16
-// when an event fires.
+// when an event fires. Floored at 1.
 function computeEventCheckDC(k) {
   const turns = k.turnsSinceLastEvent ?? 0;
-  return 16 - 5 * turns;
+  return Math.max(1, 16 - 5 * turns);
 }
 
 function renderIdentity(k) {
