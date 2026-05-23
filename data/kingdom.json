@@ -2,7 +2,7 @@
   "name": "Espérance",
   "size": 4,
   "level": 1,
-  "levelMax": 1,
+  "levelMax": 4,
   "xp": 70,
   "xpToNext": 1000,
   "charter": "Conquest",
