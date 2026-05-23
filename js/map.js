@@ -86,3 +86,70 @@ svg.addEventListener('click', (e) => {
 
 const initialHash = new URLSearchParams(location.hash.replace(/^#/, '')).get('hex');
 selectHex(initialHash);
+
+// === pan/zoom ===
+
+const viewport = document.getElementById('viewport');
+
+const view = { scale: 1, tx: 0, ty: 0, minScale: 0.25, maxScale: 4 };
+
+function applyTransform() {
+  canvas.style.transform = `translate(${view.tx}px, ${view.ty}px) scale(${view.scale})`;
+}
+
+function clamp() {
+  const vw = viewport.clientWidth;
+  const vh = viewport.clientHeight;
+  const w = config.image.width * view.scale;
+  const h = config.image.height * view.scale;
+  // Don't let the canvas leave the viewport on either side.
+  view.tx = Math.min(0, Math.max(view.tx, vw - w));
+  view.ty = Math.min(0, Math.max(view.ty, vh - h));
+}
+
+viewport.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const rect = viewport.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+  const newScale = Math.min(view.maxScale, Math.max(view.minScale, view.scale * factor));
+  // Zoom anchored at the mouse position.
+  view.tx = mx - (mx - view.tx) * (newScale / view.scale);
+  view.ty = my - (my - view.ty) * (newScale / view.scale);
+  view.scale = newScale;
+  clamp();
+  applyTransform();
+}, { passive: false });
+
+let dragging = null;
+viewport.addEventListener('pointerdown', (e) => {
+  // Only start a drag from the background, not from a hex click.
+  if (e.target.tagName === 'polygon') return;
+  dragging = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty };
+  viewport.setPointerCapture(e.pointerId);
+});
+viewport.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  view.tx = dragging.tx + (e.clientX - dragging.x);
+  view.ty = dragging.ty + (e.clientY - dragging.y);
+  clamp();
+  applyTransform();
+});
+viewport.addEventListener('pointerup', (e) => {
+  dragging = null;
+  viewport.releasePointerCapture(e.pointerId);
+});
+
+applyTransform();
+
+function fitToViewport() {
+  const vw = viewport.clientWidth;
+  const vh = viewport.clientHeight;
+  view.scale = Math.min(vw / config.image.width, vh / config.image.height);
+  view.tx = 0;
+  view.ty = 0;
+  applyTransform();
+}
+fitToViewport();
+window.addEventListener('resize', fitToViewport);
