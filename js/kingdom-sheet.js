@@ -1,5 +1,5 @@
 import { loadJson } from './data.js';
-import { abilityModifier, proficiencyBonus, skillBonus, skillAbility } from './kingdom-math.js';
+import { abilityModifier, skillBonus, skillAbility } from './kingdom-math.js';
 
 const SKILLS = [
   'agriculture','arts','boating','defense','engineering','exploration',

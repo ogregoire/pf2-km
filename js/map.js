@@ -11,9 +11,6 @@ const [config, hexes] = await Promise.all([
   loadJson('data/hexes.json'),
 ]);
 
-img.src = config.image.src;
-img.width = config.image.width;
-img.height = config.image.height;
 img.onerror = () => {
   // Fall back to a solid background if the map image is missing.
   img.style.display = 'none';
@@ -21,6 +18,9 @@ img.onerror = () => {
   canvas.style.width = `${config.image.width}px`;
   canvas.style.height = `${config.image.height}px`;
 };
+img.width = config.image.width;
+img.height = config.image.height;
+img.src = config.image.src;
 
 svg.setAttribute('width', config.image.width);
 svg.setAttribute('height', config.image.height);
