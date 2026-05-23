@@ -825,8 +825,20 @@
       "row": 5,
       "col": 9
     },
-    "terrain": "plains",
-    "status": "none"
+    "terrain": "forest",
+    "status": "claimed",
+    "improvement": {
+      "type": "settlement",
+      "settlementId": "tuskdale"
+    },
+    "resources": [
+      {
+        "type": "lumber",
+        "amount": 1
+      }
+    ],
+    "name": "Old Sycamore",
+    "notes": "Site of the kobold–mite war"
   },
   {
     "id": "F-10",
