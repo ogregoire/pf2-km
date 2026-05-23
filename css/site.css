@@ -289,7 +289,8 @@ a:hover { color: #2a1f12; }
 .sheet table thead th { text-align: center; }
 .sheet table thead th:first-child { text-align: left; }
 .sheet .num.big { font-family: 'Cinzel', serif; font-size: 1.2em; font-weight: 700; }
-.sheet .ability-mod {
+.sheet .ability-mod,
+.sheet .t-ruin tbody td:nth-child(2) {
   font-family: 'Cinzel', serif;
   font-size: 1.3em;
   font-weight: 700;
@@ -297,6 +298,8 @@ a:hover { color: #2a1f12; }
   color: #2d5a3a;
 }
 .sheet .ability-score { text-align: center; }
+.sheet .t-ability tbody tr,
+.sheet .t-ruin tbody tr { height: 40px; }
 .sheet .partial { font-size: 0.8em; color: #6b3a13; }
 .sheet .pc-tag {
   display: inline-block;

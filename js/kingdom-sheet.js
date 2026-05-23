@@ -30,7 +30,9 @@ const ABILITIES = ['culture', 'economy', 'loyalty', 'stability'];
 const ABILITY_FR = { culture: 'Culture', economy: 'Économie', loyalty: 'Loyauté', stability: 'Stabilité' };
 const ABILITY_SHORT_FR = { culture: 'Cul', economy: 'Éco', loyalty: 'Loy', stability: 'Sta' };
 
-const RUIN_TRACKS = ['corruption', 'crime', 'decay', 'strife'];
+// Order matches the abilities so each ruin lines up with its paired ability:
+//   Culture↔Corruption · Économie↔Crime · Loyauté↔Discorde · Stabilité↔Décadence
+const RUIN_TRACKS = ['corruption', 'crime', 'strife', 'decay'];
 const RUIN_FR = { corruption: 'Corruption', crime: 'Crime', decay: 'Décadence', strife: 'Discorde' };
 
 const COMMODITIES = ['food', 'lumber', 'luxuries', 'ore', 'stone'];
