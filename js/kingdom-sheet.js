@@ -58,6 +58,16 @@ const WORK_SITE_TYPES = [
 
 const FEAT_TYPE_FR = { kingdom: 'Royaume', government: 'Gouvernement', charter: 'Charte', heartland: 'Cœur du royaume' };
 
+// PF2 Kingmaker Control DC = Base DC (Kingdom Advancement table) + size-category modifier.
+// AoN: https://2e.aonprd.com/Rules.aspx?ID=1739
+const BASE_CONTROL_DC = [
+  null,                       // level 0 unused
+  14, 15, 16, 18, 20,         // 1-5
+  22, 23, 24, 26, 27,         // 6-10
+  28, 30, 31, 32, 34,         // 11-15
+  35, 36, 38, 39, 40,         // 16-20
+];
+
 const [kingdom, settlements, hexes] = await Promise.all([
   loadJson('data/kingdom.json'),
   loadJson('data/settlements.json'),
@@ -127,15 +137,6 @@ function skillItemBonus(skill) {
   return total;
 }
 
-// PF2 Kingmaker Control DC = Base DC (from the Kingdom Advancement table) + size-category modifier.
-// AoN: https://2e.aonprd.com/Rules.aspx?ID=1739
-const BASE_CONTROL_DC = [
-  null,                       // level 0 unused
-  14, 15, 16, 18, 20,         // 1-5
-  22, 23, 24, 26, 27,         // 6-10
-  28, 30, 31, 32, 34,         // 11-15
-  35, 36, 38, 39, 40,         // 16-20
-];
 function baseControlDC(level) { return BASE_CONTROL_DC[level] ?? null; }
 function computeControlDC(k) { return baseControlDC(k.level) + sizeCategoryModifier(k.size); }
 function sizeCategoryModifier(size) {
