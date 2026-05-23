@@ -316,12 +316,23 @@ a:hover { color: #2a1f12; }
 }
 
 /* Skills */
-.sheet .t-skills .abr {
+.sheet .t-skills .carac-cell {
   text-align: center;
-  font-size: 0.8em;
+  padding: 2px 4px;
+  line-height: 1;
+}
+.sheet .t-skills .carac-name {
+  font-size: 0.65em;
   text-transform: uppercase;
   color: #6b3a13;
   letter-spacing: 0.05em;
+  margin-bottom: 1px;
+}
+.sheet .t-skills .carac-mod {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #2d5a3a;
 }
 .sheet .t-skills .total {
   font-family: 'Cinzel', serif;

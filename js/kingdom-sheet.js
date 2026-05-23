@@ -407,6 +407,7 @@ function renderSkills(k) {
   const rows = SKILLS.map((s) => {
     const prof = k.skills[s]?.proficiency || 'untrained';
     const ability = skillAbility(s);
+    const abilityMod = abilityModifier(k.abilities[ability].score);
     const item = skillItemBonus(s);
     const base = skillBonus(s, k);
     const total = base + item;
@@ -418,7 +419,10 @@ function renderSkills(k) {
     return `
       <tr>
         <th>${SKILL_FR[s]}</th>
-        <td class="abr">${ABILITY_SHORT_FR[ability]}</td>
+        <td class="carac-cell">
+          <div class="carac-name">${ABILITY_SHORT_FR[ability]}</div>
+          <div class="carac-mod">${fmt(abilityMod)}</div>
+        </td>
         <td class="dots">${dots}</td>
         <td class="num">—</td>
         <td class="num">—</td>
@@ -438,7 +442,7 @@ function renderSkills(k) {
             <th title="Caractéristique">Carac.</th>
             <th title="Maîtrise">Maît.</th>
             <th>Statut</th>
-            <th>Circ.</th>
+            <th title="Circonstance">Circ.</th>
             <th>Objet</th>
             <th>Autre</th>
             <th>Total</th>
