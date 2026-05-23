@@ -58,3 +58,8 @@ a { color: #6b3a13; }
 .hex.status-claimed       { stroke: rgba(255, 235, 150, 0.9); stroke-width: 1.5; fill: rgba(255, 235, 150, 0.1); }
 .hex.status-cleared       { stroke: rgba(212, 165, 116, 1);   stroke-width: 2;   fill: rgba(212, 165, 116, 0.15); }
 .hex.selected             { stroke: #fff; stroke-width: 3; }
+.hex-icon {
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+}

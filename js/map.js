@@ -34,3 +34,24 @@ for (const hex of hexes) {
   poly.dataset.hexId = hex.id;
   svg.appendChild(poly);
 }
+
+const ICON_FOR_IMPROVEMENT = {
+  settlement: 'assets/icons/settlement.svg',
+  farmland: 'assets/icons/farmland.svg',
+  'work-site': 'assets/icons/work-site.svg',
+};
+
+for (const hex of hexes) {
+  if (!hex.improvement) continue;
+  const center = centerOf(hex.coord, config.grid);
+  const href = ICON_FOR_IMPROVEMENT[hex.improvement.type];
+  if (!href) continue;
+  const image = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+  image.setAttribute('href', href);
+  image.setAttribute('x', center.x - 10);
+  image.setAttribute('y', center.y - 10);
+  image.setAttribute('width', 20);
+  image.setAttribute('height', 20);
+  image.setAttribute('class', 'hex-icon');
+  svg.appendChild(image);
+}
