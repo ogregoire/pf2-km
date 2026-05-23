@@ -167,16 +167,18 @@ function renderIdentity(k) {
           <div class="stat-box"><div class="stat-label">Taille</div><div class="stat-value">${k.size}</div></div>
           <div class="stat-box"><div class="stat-label">PRes</div><div class="stat-value">${k.treasury.rp}</div></div>
           <div class="stat-box"><div class="stat-label">PX</div><div class="stat-value">${k.xp}</div></div>
-          <div class="stat-box"><div class="stat-label">Max</div><div class="stat-value">${k.xpToNext}</div></div>
-        </div>
-        <div class="stat-row">
-          <div class="stat-box"><div class="stat-label">Gloire</div><div class="stat-value">${k.status.fame}</div></div>
-          <div class="stat-box"><div class="stat-label">Niveau</div><div class="stat-value">${k.level}</div></div>
-          <div class="stat-box"><div class="stat-label">Infamie</div><div class="stat-value">${k.status.infamy}</div></div>
+          <div class="stat-box">
+            <div class="stat-label">Niveau</div>
+            <div class="stat-value">${k.level}<span class="stat-of"> / ${k.levelMax ?? '—'}</span></div>
+          </div>
+          <div class="stat-box stat-stack">
+            <div class="stat-sub"><div class="stat-label">Gloire</div><div class="stat-value">${k.status.fame}</div></div>
+            <div class="stat-sub"><div class="stat-label">Infamie</div><div class="stat-value">${k.status.infamy}</div></div>
+          </div>
         </div>
         <div class="stat-row">
           <div class="stat-box stat-xp">
-            <div class="stat-label">XP</div>
+            <div class="stat-label">PX</div>
             <div class="bar"><span style="width: ${xpPct}%"></span></div>
             <div class="stat-of">${k.xp} / ${k.xpToNext}</div>
           </div>

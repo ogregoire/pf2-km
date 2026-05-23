@@ -2,6 +2,7 @@
   "name": "Tuskland",
   "size": 12,
   "level": 4,
+  "levelMax": 5,
   "xp": 850,
   "xpToNext": 1000,
   "charter": "Conquest",

@@ -401,6 +401,20 @@ a:hover { color: #2a1f12; }
 }
 .sheet .stat-xp .stat-of { font-size: 0.75em; color: #6b3a13; opacity: 0.8; }
 .sheet .stat-xp .bar { margin: 4px 0; height: 6px; }
+.sheet .stat-stack {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  min-width: 70px;
+}
+.sheet .stat-stack > .stat-sub {
+  padding: 3px 8px;
+  text-align: center;
+  flex: 1;
+}
+.sheet .stat-stack > .stat-sub + .stat-sub { border-top: 1px solid #c8a86c; }
+.sheet .stat-stack .stat-label { font-size: 0.62em; }
+.sheet .stat-stack .stat-value { font-size: 1.1em; }
 @media (max-width: 720px) {
   .sheet .identity { flex-direction: column; }
   .sheet .identity-stats { min-width: 0; width: 100%; }
