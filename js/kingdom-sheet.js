@@ -339,7 +339,7 @@ function renderSkills(k) {
           <tr>
             <th>Compétence</th>
             <th title="Caractéristique">Carac.</th>
-            <th title="Maîtrise">Mâît.</th>
+            <th title="Maîtrise">Maît.</th>
             <th>Statut</th>
             <th>Circ.</th>
             <th>Objet</th>
