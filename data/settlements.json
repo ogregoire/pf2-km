@@ -1,36 +1,26 @@
 {
-  "tuskdale": {
-    "id": "tuskdale",
-    "name": "Tuskdale",
+  "esperance": {
+    "id": "esperance",
+    "name": "Espérance",
     "hexId": "F-9",
-    "founded": "Kuthona 4711 AR",
-    "level": 3,
+    "founded": "",
+    "level": 1,
     "type": "Village",
-    "population": 412,
-    "government": "Council",
-    "alignment": "NG",
-    "blocks": { "occupied": 5, "total": 9 },
-    "wallType": "wooden",
-    "overlandTravel": 1,
-    "influence": 1,
+    "population": 0,
+    "government": "Oligarchy",
+    "alignment": "",
+    "blocks": { "occupied": 1, "total": 1 },
+    "wallType": "none",
+    "overlandTravel": 0,
+    "influence": 0,
     "resourceDice": "1d4",
     "resourceBonus": 0,
-    "itemBonuses": [
-      { "category": "alchemical", "bonus": 1 }
-    ],
-    "itemLevelMax": 2,
-    "skillBonuses": [
-      { "skill": "agriculture", "bonus": 1 }
-    ],
-    "structures": [
-      { "id": "town-hall",      "block": 1, "lot": 2 },
-      { "id": "tavern-popular", "block": 2, "lot": 3 }
-    ],
-    "notableNpcs": [
-      { "name": "Oleg Leveton",    "role": "Quartermaster" },
-      { "name": "Svetlana Leveton","role": "Stockmaster" }
-    ],
-    "description": "First settlement of the kingdom, founded at the site of the old trading post.",
-    "notes": "Built atop the original Stag Lord camp."
+    "itemBonuses": [],
+    "itemLevelMax": 1,
+    "skillBonuses": [],
+    "structures": [],
+    "notableNpcs": [],
+    "description": "",
+    "notes": ""
   }
 }

@@ -1,89 +1,83 @@
 {
-  "name": "Tuskland",
-  "size": 12,
-  "level": 4,
-  "levelMax": 5,
-  "xp": 850,
+  "name": "Espérance",
+  "size": 4,
+  "level": 1,
+  "levelMax": 1,
+  "xp": 70,
   "xpToNext": 1000,
   "charter": "Conquest",
-  "heartland": "Forest",
-  "government": "Republic",
-  "capital": "tuskdale",
+  "heartland": "Lake",
+  "government": "Oligarchy",
+  "capital": "esperance",
   "founded": "Kuthona 4710 AR",
-  "resourceDice": "4d6",
+  "resourceDice": "5d4",
   "resourceDieBonus": 0,
-  "consumption": 2,
+  "consumption": 1,
   "eventCheckDC": 16,
   "abilities": {
-    "culture":   { "score": 14, "partial": 0 },
-    "economy":   { "score": 16, "partial": 0 },
+    "culture":   { "score": 10, "partial": 0 },
+    "economy":   { "score": 12, "partial": 0 },
     "loyalty":   { "score": 12, "partial": 0 },
-    "stability": { "score": 14, "partial": 0 }
+    "stability": { "score": 10, "partial": 0 }
   },
   "skills": {
-    "agriculture": { "proficiency": "trained" },
-    "arts":        { "proficiency": "untrained" },
+    "agriculture": { "proficiency": "untrained" },
+    "arts":        { "proficiency": "trained" },
     "boating":     { "proficiency": "untrained" },
-    "defense":     { "proficiency": "trained" },
+    "defense":     { "proficiency": "untrained" },
     "engineering": { "proficiency": "untrained" },
-    "exploration": { "proficiency": "expert" },
-    "folklore":    { "proficiency": "trained" },
-    "industry":    { "proficiency": "untrained" },
+    "exploration": { "proficiency": "untrained" },
+    "folklore":    { "proficiency": "untrained" },
+    "industry":    { "proficiency": "trained" },
     "intrigue":    { "proficiency": "untrained" },
-    "magic":       { "proficiency": "trained" },
-    "politics":    { "proficiency": "trained" },
+    "magic":       { "proficiency": "untrained" },
+    "politics":    { "proficiency": "untrained" },
     "scholarship": { "proficiency": "untrained" },
     "statecraft":  { "proficiency": "untrained" },
-    "trade":       { "proficiency": "trained" },
-    "warfare":     { "proficiency": "trained" },
-    "wilderness":  { "proficiency": "expert" }
+    "trade":       { "proficiency": "untrained" },
+    "warfare":     { "proficiency": "untrained" },
+    "wilderness":  { "proficiency": "untrained" }
   },
   "status": {
-    "unrest": 2,
-    "fame": 3,
+    "unrest": 0,
+    "fame": 1,
     "infamy": 0,
     "ruin": {
       "corruption": { "value": 0, "penalty": 0, "threshold": 10 },
-      "crime":      { "value": 2, "penalty": 0, "threshold": 10 },
+      "crime":      { "value": 0, "penalty": 0, "threshold": 10 },
       "decay":      { "value": 0, "penalty": 0, "threshold": 10 },
-      "strife":     { "value": 1, "penalty": 0, "threshold": 10 }
+      "strife":     { "value": 0, "penalty": 0, "threshold": 10 }
     }
   },
   "treasury": {
-    "rp": 24,
+    "rp": 0,
     "commodities": {
-      "food":     { "stored": 8, "capacity": 12 },
-      "lumber":   { "stored": 4, "capacity": 12 },
-      "stone":    { "stored": 2, "capacity": 12 },
-      "ore":      { "stored": 1, "capacity": 12 },
-      "luxuries": { "stored": 0, "capacity": 12 }
+      "food":     { "stored": 0, "capacity": 4 },
+      "lumber":   { "stored": 0, "capacity": 4 },
+      "stone":    { "stored": 0, "capacity": 4 },
+      "ore":      { "stored": 0, "capacity": 4 },
+      "luxuries": { "stored": 0, "capacity": 4 }
     }
   },
   "leadership": [
-    { "role": "ruler",     "name": "Ana the Bold",  "pc": true,  "invested": true,  "vacancy": false },
-    { "role": "counselor", "name": "Jhod Kavken",   "pc": false, "invested": true,  "vacancy": false },
-    { "role": "general",   "name": null,            "pc": false, "invested": false, "vacancy": true  },
-    { "role": "emissary",  "name": null,            "pc": false, "invested": false, "vacancy": true  },
-    { "role": "magister",  "name": null,            "pc": false, "invested": false, "vacancy": true  },
-    { "role": "marshal",   "name": null,            "pc": false, "invested": false, "vacancy": true  },
-    { "role": "treasurer", "name": null,            "pc": false, "invested": false, "vacancy": true  },
-    { "role": "viceroy",   "name": null,            "pc": false, "invested": false, "vacancy": true  },
-    { "role": "warden",    "name": null,            "pc": false, "invested": false, "vacancy": true  }
+    { "role": "ruler",     "name": null, "pc": false, "invested": false, "vacancy": true },
+    { "role": "counselor", "name": null, "pc": false, "invested": false, "vacancy": true },
+    { "role": "general",   "name": null, "pc": false, "invested": false, "vacancy": true },
+    { "role": "emissary",  "name": null, "pc": false, "invested": false, "vacancy": true },
+    { "role": "magister",  "name": null, "pc": false, "invested": false, "vacancy": true },
+    { "role": "marshal",   "name": null, "pc": false, "invested": false, "vacancy": true },
+    { "role": "treasurer", "name": null, "pc": false, "invested": false, "vacancy": true },
+    { "role": "viceroy",   "name": null, "pc": false, "invested": false, "vacancy": true },
+    { "role": "warden",    "name": null, "pc": false, "invested": false, "vacancy": true }
   ],
   "feats": [
-    { "id": "crush-dissent",  "name": "Crush Dissent",  "level": 1, "type": "kingdom" },
-    { "id": "civic-planning", "name": "Civic Planning", "level": 3, "type": "government" }
+    { "id": "insider-trading", "name": "Insider Trading", "level": 1, "type": "government" }
   ],
-  "settlements": ["tuskdale"],
-  "specialAbilities": [
-    { "name": "Forest Stewards", "source": "Heartland (Forest)", "description": "Wilderness checks gain a +1 circumstance bonus when claiming forest hexes." },
-    { "name": "Spoils of War", "source": "Charter (Conquest)", "description": "Claiming a hex with a cleared encounter grants 1 RP." }
-  ],
-  "tradeAgreements": [
-    { "nation": "Brevoy", "notes": "Wood and iron exchange — renews each Spring." }
-  ],
-  "communities": "Sootscale kobold tribe maintains its own enclave south of Old Sycamore (allied).",
-  "relations": "Allied with the Sootscale tribe. Neutral with Brevoy. Tense with Pitax.",
-  "ongoingEvents": "Squirrel infestation in the southern farmlands (turn 2 of 3).",
-  "notes": "Year 3 of the reclamation."
+  "settlements": ["esperance"],
+  "specialAbilities": [],
+  "tradeAgreements": [],
+  "communities": "",
+  "relations": "",
+  "ongoingEvents": "",
+  "notes": ""
 }
