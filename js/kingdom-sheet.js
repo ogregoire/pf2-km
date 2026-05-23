@@ -133,7 +133,8 @@ sheet.innerHTML = `
   <div class="sheet-row">
     ${renderCommodities(kingdom)}
     ${renderWorkSites(workSiteCounts)}
-    ${renderTradeBlock(kingdom)}
+    ${renderAgreementsCount(kingdom)}
+    ${renderEventCheckDC(kingdom)}
   </div>
   <div class="sheet-row">
     ${renderCommunities(kingdom, settlements)}
@@ -240,6 +241,13 @@ function computeUnrestPenalty(unrest) {
   if (unrest >= 5)  return -2;
   if (unrest >= 1)  return -1;
   return 0;
+}
+
+// PF2 Kingmaker event check DC = 16 base, +5 for each turn since the last event;
+// resets to 16 when an event triggers.
+function computeEventCheckDC(k) {
+  const turns = k.turnsSinceLastEvent ?? 0;
+  return 16 + 5 * turns;
 }
 
 function renderIdentity(k) {
@@ -525,24 +533,22 @@ function renderWorkSites(counts) {
   `;
 }
 
-function renderTradeBlock(k) {
-  const agreements = k.tradeAgreements || [];
-  const list = agreements.length
-    ? `<ul class="trade-list">${agreements.map((t) => `
-        <li>
-          <strong>${escapeHtml(t.nation)}</strong>
-          ${t.notes ? `<div class="ta-notes">${escapeHtml(t.notes)}</div>` : ''}
-        </li>
-      `).join('')}</ul>`
-    : '<p class="muted">Aucun accord.</p>';
+function renderAgreementsCount(k) {
+  const n = (k.tradeAgreements || []).length;
   return `
-    <section class="col-equal">
+    <section class="col-equal metric-section">
       <h2>Accords commerciaux</h2>
-      ${list}
-      <div class="event-dc">
-        <div class="ed-label">DD test d'événement</div>
-        <div class="ed-value">${k.eventCheckDC ?? '—'}</div>
-      </div>
+      <div class="metric-value">${n}</div>
+    </section>
+  `;
+}
+
+function renderEventCheckDC(k) {
+  const dc = computeEventCheckDC(k);
+  return `
+    <section class="col-equal metric-section">
+      <h2>DD test d'événement</h2>
+      <div class="metric-value">${dc}</div>
     </section>
   `;
 }

@@ -13,7 +13,7 @@
   "resourceDice": "5d4",
   "resourceDieBonus": 0,
   "consumption": 1,
-  "eventCheckDC": 16,
+  "turnsSinceLastEvent": 0,
 
   "creation": {
     "freeBoosts": ["culture", "stability"]
