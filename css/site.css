@@ -97,31 +97,27 @@ a { color: #6b3a13; }
   border-radius: 4px;
   margin-top: 8px;
 }
-.sheet { max-width: 960px; margin: 0 auto; padding: 24px; }
+.sheet { max-width: 1200px; margin: 0 auto; padding: 24px; }
 .sheet section {
   margin: 24px 0;
-  padding: 20px 24px;
+  padding: 0 16px 16px;
   background: #fbf3dc;
   border: 1px solid #c8a86c;
   border-radius: 4px;
   box-shadow: 0 1px 0 #d8b878 inset, 0 0 20px rgba(0,0,0,0.04);
-  position: relative;
-}
-.sheet section::before {
-  content: "";
-  position: absolute;
-  top: 70px;
-  left: 12px;
-  right: 12px;
-  height: 1px;
-  background: linear-gradient(to right, transparent, #c8a86c, transparent);
+  overflow: hidden;
 }
 .sheet h2 {
-  color: #6b3a13;
-  margin: 0 0 24px;
-  padding-bottom: 0;
+  background: #2d5a3a;
+  color: #f1e3c5;
+  margin: 0 -16px 14px;
+  padding: 6px 16px;
   border: 0;
-  font-size: 1.3em;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: center;
 }
 .sheet .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .sheet .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -173,3 +169,207 @@ a { color: #6b3a13; text-decoration-thickness: 1px; text-underline-offset: 2px; 
 a:hover { color: #2a1f12; }
 .sheet .card { background: #f1e3c5; border: 1px solid #d8b878; }
 .sheet .card .value { font-family: 'Cinzel', serif; }
+
+/* Kingdom-sheet layout — modeled on the Paizo kingdom sheet */
+.sheet .sheet-row {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.sheet .sheet-row > section { flex: 1 1 280px; margin: 0; }
+.sheet .sheet-row > .col-wide { flex: 2.5 1 480px; }
+.sheet .sheet-row > .col-narrow { flex: 1 1 220px; }
+.sheet .full { margin: 16px 0; }
+
+/* Identity banner */
+.sheet .identity {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  padding: 16px 24px;
+  background: #2d5a3a;
+  background-image: linear-gradient(135deg, #2d5a3a 0%, #1f4128 100%);
+  border-color: #1f4128;
+  color: #f1e3c5;
+}
+.sheet .identity h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2em;
+  margin: 0 0 8px;
+  color: #f1e3c5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.sheet .identity-main { flex: 1; }
+.sheet .identity-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+}
+.sheet .identity-meta dt {
+  text-transform: uppercase;
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  color: #c8e0c8;
+  align-self: center;
+}
+.sheet .identity-meta dd { margin: 0; font-weight: 500; }
+.sheet .identity-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(70px, auto));
+  gap: 8px;
+  align-content: center;
+}
+.sheet .stat-box {
+  background: #f1e3c5;
+  color: #2a1f12;
+  border: 1px solid #c8a86c;
+  border-radius: 3px;
+  padding: 6px 10px;
+  text-align: center;
+  min-width: 70px;
+}
+.sheet .stat-xp { grid-column: span 1; }
+.sheet .stat-label {
+  text-transform: uppercase;
+  font-size: 0.7em;
+  letter-spacing: 0.06em;
+  color: #6b3a13;
+}
+.sheet .stat-value {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.sheet .stat-of { font-size: 0.55em; opacity: 0.7; font-weight: 400; }
+.sheet .stat-xp .bar { margin-top: 4px; height: 4px; }
+
+/* Compact table styles */
+.sheet .t-ability,
+.sheet .t-ruin,
+.sheet .t-leadership,
+.sheet .t-skills,
+.sheet .t-commodities,
+.sheet .t-worksites {
+  font-size: 0.92em;
+}
+.sheet .t-ability th,
+.sheet .t-ruin th,
+.sheet .t-leadership th,
+.sheet .t-skills th,
+.sheet .t-commodities th,
+.sheet .t-worksites th {
+  font-weight: 500;
+  color: #4a3618;
+}
+.sheet .t-ability thead th,
+.sheet .t-ruin thead th,
+.sheet .t-leadership thead th,
+.sheet .t-skills thead th {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b3a13;
+  border-bottom: 1px solid #c8a86c;
+  padding-bottom: 2px;
+}
+.sheet .num { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet .num.big { font-family: 'Cinzel', serif; font-size: 1.2em; font-weight: 700; }
+.sheet .ability-mod {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3em;
+  font-weight: 700;
+  text-align: center;
+  color: #2d5a3a;
+}
+.sheet .ability-score { text-align: center; }
+.sheet .partial { font-size: 0.8em; color: #6b3a13; }
+.sheet .pc-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: #2d5a3a;
+  color: #f1e3c5;
+  font-size: 0.7em;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+.sheet .check {
+  width: 20px;
+  text-align: center;
+  font-size: 1.1em;
+  color: #2d5a3a;
+}
+
+/* Skills */
+.sheet .t-skills .abr {
+  text-align: center;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  color: #6b3a13;
+  letter-spacing: 0.05em;
+}
+.sheet .t-skills .total {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  color: #2d5a3a;
+}
+.sheet .dots { white-space: nowrap; text-align: center; }
+.sheet .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #6b3a13;
+  border-radius: 50%;
+  margin-right: 2px;
+  vertical-align: middle;
+}
+.sheet .dot.on { background: #2d5a3a; border-color: #2d5a3a; }
+
+/* Resource Points centerpiece */
+.sheet .rp-box {
+  background: #2d5a3a;
+  color: #f1e3c5;
+  padding: 8px 12px;
+  text-align: center;
+  border-radius: 3px;
+  margin: 0 0 12px;
+}
+.sheet .rp-label {
+  text-transform: uppercase;
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+.sheet .rp-value {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Worksite count rows */
+.sheet .t-worksites th { width: 70%; }
+
+/* Settlement list */
+.sheet .settlement-list { list-style: none; padding: 0; margin: 0; }
+.sheet .settlement-list li {
+  padding: 6px 0;
+  border-bottom: 1px dashed #c8a86c;
+}
+.sheet .settlement-list li:last-child { border-bottom: 0; }
+.sheet .settlement-list a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.sheet .settlement-list a:hover strong { text-decoration: underline; }
+.sheet .settlement-list small {
+  display: block;
+  color: #6b3a13;
+  font-size: 0.85em;
+}
