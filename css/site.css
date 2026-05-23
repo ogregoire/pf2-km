@@ -110,7 +110,7 @@ a { color: #6b3a13; }
 .sheet section::before {
   content: "";
   position: absolute;
-  top: 50px;
+  top: 70px;
   left: 12px;
   right: 12px;
   height: 1px;
