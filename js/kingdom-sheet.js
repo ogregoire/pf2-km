@@ -59,31 +59,31 @@ const WORK_SITE_TYPES = [
 const FEAT_TYPE_FR = { kingdom: 'Royaume', government: 'Gouvernement', charter: 'Charte', heartland: 'Cœur du royaume' };
 
 const CHARTER_FR = {
-  conquest: 'Conquête',
+  conquest:    'Conquête',
+  expansion:   'Expansion',
   exploration: 'Exploration',
-  expansion: 'Expansion',
-  grant: 'Mandat',
-  open: 'Libre',
+  open:        'Ouverte',
+  grant:       'Subvention',
 };
 
 const HEARTLAND_FR = {
-  forest: 'Forêt',
-  hills: 'Collines',
-  lake: 'Lac',
-  mountains: 'Montagnes',
-  plains: 'Plaines',
-  swamp: 'Marais',
-  tundra: 'Toundra',
-  aquatic: 'Aquatique',
+  hill:     'Colline',
+  plain:    'Plaine',
+  forest:   'Forêt',
+  swamp:    'Marais',
+  lake:     'Lac',
+  stream:   "Cours d'eau",
+  mountain: 'Montagnes',
+  ruin:     'Ruines',
 };
 
 const GOVERNMENT_FR = {
-  despotism: 'Despotisme',
-  feudalism: 'Féodalisme',
-  oligarchy: 'Oligarchie',
-  republic: 'République',
+  yeomanry:    'Communauté de propriétaires terriens',
+  feudalism:   'Féodalité',
+  oligarchy:   'Oligarchie',
+  republic:    'République',
   thaumocracy: 'Thaumocratie',
-  yeomanry: 'Métairie',
+  despotism:   'Tyrannie',
 };
 
 function tr(map, id) {
