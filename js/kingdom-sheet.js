@@ -165,12 +165,12 @@ function renderIdentity(k) {
       <div class="identity-stats">
         <div class="stat-row">
           <div class="stat-box"><div class="stat-label">Taille</div><div class="stat-value">${k.size}</div></div>
-          <div class="stat-box"><div class="stat-label">Près</div><div class="stat-value">${k.pres ?? 0}</div></div>
+          <div class="stat-box"><div class="stat-label">PRes</div><div class="stat-value">${k.treasury.rp}</div></div>
           <div class="stat-box"><div class="stat-label">PX</div><div class="stat-value">${k.xp}</div></div>
           <div class="stat-box"><div class="stat-label">Max</div><div class="stat-value">${k.xpToNext}</div></div>
         </div>
         <div class="stat-row">
-          <div class="stat-box"><div class="stat-label">Clous</div><div class="stat-value">${k.status.fame}</div></div>
+          <div class="stat-box"><div class="stat-label">Gloire</div><div class="stat-value">${k.status.fame}</div></div>
           <div class="stat-box"><div class="stat-label">Niveau</div><div class="stat-value">${k.level}</div></div>
           <div class="stat-box"><div class="stat-label">Infamie</div><div class="stat-value">${k.status.infamy}</div></div>
         </div>
