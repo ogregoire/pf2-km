@@ -1,5 +1,6 @@
 import { loadJson } from './data.js';
 import { centerOf, cornersOf } from './hex-grid.js';
+import { renderEmpty, renderHex } from './hex-panel.js';
 
 const canvas = document.getElementById('canvas');
 const img = document.getElementById('map-image');
@@ -55,3 +56,33 @@ for (const hex of hexes) {
   image.setAttribute('class', 'hex-icon');
   svg.appendChild(image);
 }
+
+const settlements = await loadJson('data/settlements.json');
+const panel = document.getElementById('hex-panel');
+const hexById = new Map(hexes.map((h) => [h.id, h]));
+
+function selectHex(id) {
+  document.querySelectorAll('.hex.selected').forEach((el) => el.classList.remove('selected'));
+  if (!id) {
+    renderEmpty(panel);
+    history.replaceState(null, '', location.pathname);
+    return;
+  }
+  const hex = hexById.get(id);
+  if (!hex) { renderEmpty(panel); return; }
+  const poly = svg.querySelector(`polygon[data-hex-id="${CSS.escape(id)}"]`);
+  if (poly) poly.classList.add('selected');
+  const settlement = hex.improvement?.type === 'settlement'
+    ? settlements[hex.improvement.settlementId]
+    : null;
+  renderHex(panel, hex, settlement);
+  history.replaceState(null, '', `#hex=${encodeURIComponent(id)}`);
+}
+
+svg.addEventListener('click', (e) => {
+  const id = e.target?.dataset?.hexId;
+  if (id) selectHex(id);
+});
+
+const initialHash = new URLSearchParams(location.hash.replace(/^#/, '')).get('hex');
+selectHex(initialHash);

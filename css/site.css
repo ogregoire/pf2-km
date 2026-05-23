@@ -63,3 +63,27 @@ a { color: #6b3a13; }
   width: 20px;
   height: 20px;
 }
+.hex-panel {
+  height: 30vh;
+  background: #f6efe1;
+  border-top: 2px solid #6b3a13;
+  padding: 16px 24px;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.hex-panel .title { color: #6b3a13; font-weight: 700; }
+.hex-panel dl { margin: 4px 0; }
+.hex-panel dt { font-weight: 700; display: inline; }
+.hex-panel dd { display: inline; margin: 0; }
+.hex-panel .row { display: flex; gap: 12px; align-items: baseline; }
+.hex-panel a.button {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #6b3a13;
+  color: #f6efe1;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 8px;
+}
